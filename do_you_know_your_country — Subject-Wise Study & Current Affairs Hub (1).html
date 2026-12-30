@@ -1,0 +1,2237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>do_you_know_your_country — Subject-Wise Study &amp; Current Affairs Hub</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+    :root {
+      --bg-paper: #F7F6F2;
+      --ink-navy: #0F2537;
+      --ink-muted: #526374;
+      --accent-amber: #C96A0B;
+      --accent-emerald: #0D7A5F;
+      --accent-crimson: #B91C1C;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: var(--bg-paper);
+      color: var(--ink-navy);
+      overflow-x: hidden;
+    }
+
+    .editorial-serif {
+      font-family: Georgia, 'Times New Roman', serif;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .card-lift {
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .card-lift:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px -10px rgba(15, 37, 55, 0.14);
+      border-color: #CBD5E1;
+    }
+
+    .modal-backdrop {
+      background-color: rgba(15, 37, 55, 0.56);
+      backdrop-filter: blur(3px);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-30 bg-[#0F2537] text-white border-b border-slate-800 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand -->
+      <button id="brandHomeBtn" type="button" class="flex items-center gap-2.5 text-left focus:outline-none group min-w-0">
+        <span class="w-9 h-9 rounded-lg bg-amber-500 text-[#0F2537] flex items-center justify-center font-extrabold text-sm shrink-0 shadow-inner">
+          DYK
+        </span>
+        <div class="min-w-0">
+          <div class="font-bold text-sm sm:text-base tracking-tight truncate group-hover:text-amber-300 transition-colors">
+            do_you_know_your_country
+          </div>
+          <div class="text-[11px] text-slate-300 hidden sm:block truncate">
+            UPSC • SSC • Banking • State PSC • CUET Study Hub
+          </div>
+        </div>
+      </button>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-1 bg-slate-900/60 p-1 rounded-lg border border-slate-700/70" aria-label="Primary Views">
+        <button type="button" data-view="library" class="nav-view-btn px-3.5 py-1.5 rounded-md text-xs font-semibold transition-colors bg-white text-[#0F2537]">
+          Explore Library
+        </button>
+        <button type="button" data-view="current-affairs" class="nav-view-btn px-3.5 py-1.5 rounded-md text-xs font-semibold transition-colors text-slate-200 hover:text-white">
+          Current Affairs Desk
+        </button>
+        <button type="button" data-view="revision" class="nav-view-btn px-3.5 py-1.5 rounded-md text-xs font-semibold transition-colors text-slate-200 hover:text-white">
+          Saved &amp; Revised
+        </button>
+      </nav>
+
+      <!-- Right Actions -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="openAddModalBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-[#0F2537] font-bold text-xs transition-colors">
+          <i data-lucide="plus" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">Add Content</span>
+          <span class="sm:hidden">Add</span>
+        </button>
+        <a href="https://www.youtube.com/channel/UCJbmv_waY22m_6i80bwq64Q" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 font-medium text-xs transition-colors">
+          <i data-lucide="youtube" class="w-4 h-4 text-red-400"></i>
+          <span>Channel</span>
+        </a>
+        <button id="mobileMenuBtn" type="button" class="md:hidden p-2 rounded-lg text-slate-200 hover:bg-slate-800" aria-label="Toggle Menu">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobileNavDrawer" class="hidden md:hidden border-t border-slate-800 bg-[#0B1C2A] px-4 py-3 space-y-2">
+      <div class="grid grid-cols-3 gap-1.5">
+        <button type="button" data-view="library" class="nav-view-btn px-2 py-2 rounded-md text-xs font-semibold text-center bg-white text-[#0F2537]">
+          Library
+        </button>
+        <button type="button" data-view="current-affairs" class="nav-view-btn px-2 py-2 rounded-md text-xs font-semibold text-center text-slate-200 bg-slate-800/70">
+          Current Affairs
+        </button>
+        <button type="button" data-view="revision" class="nav-view-btn px-2 py-2 rounded-md text-xs font-semibold text-center text-slate-200 bg-slate-800/70">
+          Saved
+        </button>
+      </div>
+      <a href="https://www.youtube.com/channel/UCJbmv_waY22m_6i80bwq64Q" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 w-full py-2 rounded-md bg-slate-800 text-slate-100 text-xs font-medium">
+        <i data-lucide="youtube" class="w-4 h-4 text-red-400"></i>
+        <span>Visit @do_you_know_your_country on YouTube</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- Editorial Hero & Stats -->
+    <section class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5 sm:p-7 mb-6">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-bold uppercase tracking-wider mb-3">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-600"></span>
+            Subject-Wise Study Archive • Updated 30 Dec 2026
+          </div>
+          <h1 class="editorial-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-[#0F2537] leading-tight">
+            One-Minute Clarity for India's Toughest Exams
+          </h1>
+          <p class="mt-2.5 text-sm sm:text-base text-slate-600 leading-relaxed">
+            Every verified reel and explainer from <span class="font-semibold text-[#0F2537]">@do_you_know_your_country</span> organized cleanly by subject—from daily Current Affairs and Polity to Economy, Law, Science, History, and Geography.
+          </p>
+        </div>
+
+        <!-- Compact Live Stats -->
+        <div class="grid grid-cols-3 gap-2.5 sm:gap-3 shrink-0">
+          <div class="bg-[#F7F6F2] rounded-xl p-3 sm:p-3.5 border border-slate-200/80 text-center min-w-[92px]">
+            <div id="statTotalTopics" class="text-xl sm:text-2xl font-extrabold text-[#0F2537]">72</div>
+            <div class="text-[11px] font-medium text-slate-500 mt-0.5">Topics</div>
+          </div>
+          <div class="bg-amber-50/70 rounded-xl p-3 sm:p-3.5 border border-amber-200/80 text-center min-w-[92px]">
+            <div id="statCurrentAffairs" class="text-xl sm:text-2xl font-extrabold text-amber-700">15</div>
+            <div class="text-[11px] font-medium text-amber-800/80 mt-0.5">Current Affairs</div>
+          </div>
+          <div class="bg-emerald-50/70 rounded-xl p-3 sm:p-3.5 border border-emerald-200/80 text-center min-w-[92px]">
+            <div id="statRevisedCount" class="text-xl sm:text-2xl font-extrabold text-emerald-700">0</div>
+            <div class="text-[11px] font-medium text-emerald-800/80 mt-0.5">Revised</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search + Exam Filter Bar -->
+      <div class="mt-6 pt-5 border-t border-slate-100 flex flex-col md:flex-row gap-3">
+        <div class="relative flex-1">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Search by topic, Article, Act, exam trap, or keyword (e.g., APY, BNS, Article 32, FRBM)..."
+            class="w-full pl-10 pr-9 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-[#0F2537] focus:ring-2 focus:ring-[#0F2537]/10 outline-none text-sm transition-all"
+          />
+          <button id="clearSearchBtn" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-700" aria-label="Clear search">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+          <div id="examFilterGroup" class="flex items-center gap-1.5 shrink-0"></div>
+          <select id="sortSelect" aria-label="Sort topics" class="px-3 py-2.5 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 focus:border-[#0F2537] outline-none shrink-0">
+            <option value="featured">Sort: Latest First</option>
+            <option value="title">Sort: A to Z</option>
+            <option value="unrevised">Sort: Unrevised First</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 1: EXPLORE LIBRARY -->
+    <section id="viewLibrary" class="space-y-5">
+      <!-- Subject Tabs -->
+      <div class="flex items-center justify-between gap-3 flex-wrap">
+        <div id="subjectTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1 w-full"></div>
+      </div>
+
+      <!-- Results Count & Active Filter Reset -->
+      <div class="flex items-center justify-between gap-2 text-xs text-slate-500">
+        <div id="resultsSummary" class="font-medium">Showing all topics</div>
+        <button id="resetFiltersBtn" type="button" class="hidden text-amber-700 hover:text-amber-900 font-semibold underline underline-offset-2">
+          Reset filters
+        </button>
+      </div>
+
+      <!-- Cards Grid -->
+      <div id="topicsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="hidden bg-white rounded-2xl border border-dashed border-slate-300 p-10 text-center">
+        <div class="w-12 h-12 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center mx-auto mb-3">
+          <i data-lucide="search-x" class="w-6 h-6"></i>
+        </div>
+        <h3 class="text-base font-bold text-[#0F2537]">No matching study topics found</h3>
+        <p class="text-sm text-slate-500 mt-1">Try clearing your search or switching to another subject tab.</p>
+        <button id="emptyResetBtn" type="button" class="mt-4 px-4 py-2 rounded-lg bg-[#0F2537] text-white text-xs font-semibold hover:bg-slate-800">
+          Show All Topics
+        </button>
+      </div>
+    </section>
+
+    <!-- VIEW 2: CURRENT AFFAIRS DESK -->
+    <section id="viewCurrentAffairs" class="hidden space-y-6">
+      <div class="bg-[#0F2537] text-white rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Daily Exam Digest</span>
+          <h2 class="editorial-serif text-xl sm:text-2xl font-bold mt-1">Current Affairs Desk</h2>
+          <p class="text-xs sm:text-sm text-slate-300 mt-1">
+            Chronological, primary-source verified India &amp; World developments anchored by date for UPSC, Banking, and SSC.
+          </p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="caJumpAddBtn" type="button" class="px-3.5 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-[#0F2537] text-xs font-bold transition-colors">
+            + Add Today's News
+          </button>
+        </div>
+      </div>
+      <div id="currentAffairsTimeline" class="space-y-6"></div>
+    </section>
+
+    <!-- VIEW 3: SAVED & REVISED -->
+    <section id="viewRevision" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <!-- Overall Mastery Card -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-bold text-[#0F2537]">Revision Mastery</h2>
+            <span id="masteryPct" class="text-sm font-extrabold text-emerald-700">0%</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden mt-3">
+            <div id="masteryBar" class="h-full bg-emerald-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <p id="masteryDetail" class="text-xs text-slate-500 mt-2.5">0 of 72 topics marked as revised.</p>
+
+          <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
+            <button id="exportJsonBtn" type="button" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition-colors">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i>
+              Export JSON
+            </button>
+            <label for="importJsonInput" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition-colors cursor-pointer">
+              <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+              Import JSON
+            </label>
+            <input id="importJsonInput" type="file" accept=".json,application/json" class="hidden" />
+          </div>
+        </div>
+
+        <!-- Subject Breakdown -->
+        <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <h2 class="text-base font-bold text-[#0F2537] mb-3">Subject-Wise Progress</h2>
+          <div id="subjectProgressList" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </div>
+      </div>
+
+      <!-- Bookmarked List -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-bold text-[#0F2537]">Bookmarked for Quick Revision</h3>
+          <span id="bookmarkedCountLabel" class="text-xs font-semibold text-slate-500">0 saved</span>
+        </div>
+        <div id="bookmarkedGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      <div class="flex items-center gap-2">
+        <span class="font-bold text-[#0F2537]">do_you_know_your_country</span>
+        <span>•</span>
+        <span>Primary-Source Exam Explainers</span>
+      </div>
+      <div>
+        Use <span class="font-semibold text-slate-700">+ Add Content</span> &amp; <span class="font-semibold text-slate-700">Export JSON</span> to maintain your growing archive.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Topic Study Modal -->
+  <div id="studyModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-3 sm:p-5" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
+      <div class="sticky top-0 bg-white/95 backdrop-blur border-b border-slate-100 px-5 py-4 flex items-start justify-between gap-3 z-10">
+        <div class="min-w-0">
+          <div id="modalBadges" class="flex items-center gap-2 flex-wrap mb-1.5"></div>
+          <h2 id="modalTitle" class="editorial-serif text-lg sm:text-xl font-bold text-[#0F2537] leading-snug"></h2>
+        </div>
+        <button id="closeStudyModalBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 shrink-0" aria-label="Close modal">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-5 space-y-5">
+        <p id="modalSummary" class="text-sm text-slate-700 leading-relaxed"></p>
+
+        <div class="bg-[#F7F6F2] rounded-xl p-4 border border-slate-200/80">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">Key Exam Facts &amp; Takeaways</div>
+          <ul id="modalPoints" class="space-y-2 text-sm text-slate-800"></ul>
+        </div>
+
+        <div id="modalTrapBox" class="bg-red-50/80 rounded-xl p-4 border border-red-200/90">
+          <div class="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-red-700 mb-1">
+            <i data-lucide="alert-triangle" class="w-3.5 h-3.5"></i>
+            Exam Trap / Key Distinction
+          </div>
+          <p id="modalTrapText" class="text-sm text-red-950 leading-relaxed"></p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2.5 pt-2 border-t border-slate-100">
+          <div class="flex items-center gap-2 flex-wrap">
+            <button id="modalReviseBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold transition-colors border"></button>
+            <button id="modalBookmarkBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold transition-colors border"></button>
+            <button id="modalCopyBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 transition-colors">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              Copy Note
+            </button>
+          </div>
+          <a id="modalVideoLink" href="https://www.youtube.com/channel/UCJbmv_waY22m_6i80bwq64Q" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#0F2537] hover:bg-slate-800 text-white text-xs font-bold transition-colors">
+            <i data-lucide="play-circle" class="w-4 h-4 text-amber-400"></i>
+            Watch on YouTube
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Content Modal -->
+  <div id="addModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-3 sm:p-5" role="dialog" aria-modal="true" aria-labelledby="addModalHeading">
+    <div class="bg-white rounded-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
+      <div class="sticky top-0 bg-white border-b border-slate-100 px-5 py-4 flex items-center justify-between">
+        <div>
+          <h2 id="addModalHeading" class="text-base font-bold text-[#0F2537]">Add New Study Content</h2>
+          <p class="text-xs text-slate-500">Add a reel or explainer directly to your subject-wise catalog.</p>
+        </div>
+        <button id="closeAddModalBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100" aria-label="Close form">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="addContentForm" class="p-5 space-y-4">
+        <div>
+          <label for="inputTitle" class="block text-xs font-bold text-slate-700 mb-1">Topic Title *</label>
+          <input id="inputTitle" type="text" required placeholder="e.g., Uniform Civil Code (Article 44) Explained" class="w-full px-3.5 py-2 rounded-lg border border-slate-200 text-sm focus:border-[#0F2537] outline-none" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="inputSubject" class="block text-xs font-bold text-slate-700 mb-1">Subject Category *</label>
+            <select id="inputSubject" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm bg-white focus:border-[#0F2537] outline-none">
+              <option value="Current Affairs">Current Affairs</option>
+              <option value="Polity">Polity</option>
+              <option value="Economy & Banking">Economy &amp; Banking</option>
+              <option value="Geography">Geography</option>
+              <option value="History">History</option>
+              <option value="Science & Tech">Science &amp; Tech</option>
+              <option value="Law">Law</option>
+            </select>
+          </div>
+          <div>
+            <label for="inputDate" class="block text-xs font-bold text-slate-700 mb-1">Date / Label</label>
+            <input id="inputDate" type="text" placeholder="e.g., 30 Dec 2026 or Core Concept" class="w-full px-3.5 py-2 rounded-lg border border-slate-200 text-sm focus:border-[#0F2537] outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <label for="inputExams" class="block text-xs font-bold text-slate-700 mb-1">Target Exams (comma separated)</label>
+          <input id="inputExams" type="text" value="UPSC, SSC, State PSC" class="w-full px-3.5 py-2 rounded-lg border border-slate-200 text-sm focus:border-[#0F2537] outline-none" />
+        </div>
+
+        <div>
+          <label for="inputSummary" class="block text-xs font-bold text-slate-700 mb-1">Short Summary *</label>
+          <textarea id="inputSummary" rows="2" required placeholder="2-sentence crystal-clear summary of the topic..." class="w-full px-3.5 py-2 rounded-lg border border-slate-200 text-sm focus:border-[#0F2537] outline-none"></textarea>
+        </div>
+
+        <div>
+          <label for="inputPoints" class="block text-xs font-bold text-slate-700 mb-1">Key Exam Points (one per line)</label>
+          <textarea id="inputPoints" rows="3" placeholder="Point 1&#10;Point 2&#10;Point 3" class="w-full px-3.5 py-2 rounded-lg border border-slate-200 text-sm focus:border-[#0F2537] outline-none"></textarea>
+        </div>
+
+        <div>
+          <label for="inputTrap" class="block text-xs font-bold text-slate-700 mb-1">Exam Trap / Key Distinction</label>
+          <input id="inputTrap" type="text" placeholder="Most common MCQ mistake students make..." class="w-full px-3.5 py-2 rounded-lg border border-slate-200 text-sm focus:border-[#0F2537] outline-none" />
+        </div>
+
+        <div>
+          <label for="inputUrl" class="block text-xs font-bold text-slate-700 mb-1">YouTube Shorts / Reel Link (optional)</label>
+          <input id="inputUrl" type="url" placeholder="https://youtube.com/shorts/..." class="w-full px-3.5 py-2 rounded-lg border border-slate-200 text-sm focus:border-[#0F2537] outline-none" />
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+          <button id="cancelAddBtn" type="button" class="px-4 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-lg bg-[#0F2537] hover:bg-slate-800 text-white text-xs font-bold">Save to Website</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-[#0F2537] text-white px-4 py-2.5 rounded-xl shadow-lg text-xs font-semibold border border-slate-700 flex items-center gap-2">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toastText">Saved</span>
+  </div>
+
+  <script>
+    const CHANNEL_URL = 'https://www.youtube.com/channel/UCJbmv_waY22m_6i80bwq64Q';
+
+    const SUBJECT_META = {
+      'Current Affairs': { color: 'amber', badgeBg: 'bg-amber-100 text-amber-900 border-amber-200', bar: 'bg-amber-500' },
+      'Polity': { color: 'emerald', badgeBg: 'bg-emerald-100 text-emerald-900 border-emerald-200', bar: 'bg-emerald-600' },
+      'Economy & Banking': { color: 'blue', badgeBg: 'bg-blue-100 text-blue-900 border-blue-200', bar: 'bg-blue-600' },
+      'Geography': { color: 'teal', badgeBg: 'bg-teal-100 text-teal-900 border-teal-200', bar: 'bg-teal-600' },
+      'History': { color: 'orange', badgeBg: 'bg-orange-100 text-orange-900 border-orange-200', bar: 'bg-orange-600' },
+      'Science & Tech': { color: 'indigo', badgeBg: 'bg-indigo-100 text-indigo-900 border-indigo-200', bar: 'bg-indigo-600' },
+      'Law': { color: 'rose', badgeBg: 'bg-rose-100 text-rose-900 border-rose-200', bar: 'bg-rose-600' }
+    };
+
+    const SUBJECT_ORDER = [
+      'All Subjects',
+      'Current Affairs',
+      'Polity',
+      'Economy & Banking',
+      'Geography',
+      'History',
+      'Science & Tech',
+      'Law'
+    ];
+
+    const EXAM_FILTERS = ['All Exams', 'UPSC', 'SSC', 'Banking', 'State PSC', 'CUET'];
+
+    const INITIAL_TOPICS = [
+      // === CURRENT AFFAIRS (15) ===
+      {
+        id: 'ca-15',
+        title: 'Atal Pension Yojana (APY) Crosses 10 Crore Enrolments',
+        subject: 'Current Affairs',
+        date: '30 Dec 2026',
+        exams: ['UPSC', 'Banking', 'SSC', 'State PSC'],
+        summary: 'Atal Pension Yojana crossed 10 crore gross enrolments as of 16 December 2026, with FY 2026-27 recording the fastest-ever 1 crore additions and 55.35% women share.',
+        points: [
+          'Launched on 9 May 2015 and regulated by PFRDA under the NPS architecture; Cabinet approved continuation up to FY 2030-31.',
+          'Guaranteed lifelong monthly pension of Rs 1,000 to Rs 5,000 from age 60 for citizens joining between ages 18 and 40 (min 20 years contribution).',
+          'Age 18 vs Age 40 math: Rs 210/month at age 18 vs Rs 1,454/month at age 40 for the same Rs 5,000 pension (6.92x higher monthly).',
+          '3-Layer Family Shield: subscriber pension -> spouse same lifelong pension -> nominee gets full corpus (Rs 1.7L to Rs 8.5L).'
+        ],
+        trap: 'Since 1 October 2022, anyone who is or has been an Income Tax payer CANNOT open a new APY account. Unlike APY, NPS is market-linked and open to taxpayers.',
+        url: CHANNEL_URL
+      },
+      {
+        id: 'ca-14',
+        title: 'National Anti-Doping (Amendment) Bill, 2026 Passed',
+        subject: 'Current Affairs',
+        date: '30 Dec 2026',
+        exams: ['UPSC', 'SSC', 'State PSC', 'CUET'],
+        summary: 'Parliament passed Bill No. CI of 2026 amending the National Anti-Doping Act 2022 to align with the revised 2027 WADA Code effective 1 January 2027.',
+        points: [
+          'Introduces Chapter VIA criminal penalties targeting suppliers, traffickers, and enablers — 5 yrs + Rs 2L standard, 10 yrs + Rs 5L aggravated (minors under 18 or organised syndicates).',
+          'Improper labelling carries 3 yrs + Rs 2L; advertising/promoting banned substances carries 1 yr + Rs 1L.',
+          'Offences are cognisable and non-bailable, triable by Sessions Court+, with DSP+ search/seizure and extra-territorial jurisdiction.',
+          'NADA is India\'s statutory body; WADA HQ is in Montreal, Canada; direct appeals go to CAS in Switzerland.'
+        ],
+        trap: 'Athletes themselves are NOT criminalized under the new criminal penalties — they face sporting sanctions only. TUE and emergency medical care remain exempt.',
+        url: CHANNEL_URL
+      },
+      {
+        id: 'ca-13',
+        title: '3 Intellectual Property Amendment Bills 2026 in Rajya Sabha',
+        subject: 'Current Affairs',
+        date: '29 Dec 2026',
+        exams: ['UPSC', 'State PSC', 'Banking'],
+        summary: 'MoS Jitin Prasada tabled the Trade Marks, Designs, and Geographical Indications (GI) Amendment Bills 2026 administered by DPIIT/CGPDTM.',
+        points: [
+          'Trade Marks Bill (amending 1999 Act): recognizes sound, smell & digital marks; trims opposition from 4 to 2 months; adds 4-yr anti-squatting Sec 23A and Madrid Protocol alignment.',
+          'Designs Bill (amending 2000 Act): covers app GUIs, icons, typefaces, and animations; creates a path toward the Hague Agreement.',
+          'GI Bill (amending 1999 Act): removes 10-yr renewal hurdle, grants automatic producer rights, bans "type/style" copycats across all GI goods, and aligns with the Geneva Act of the Lisbon Agreement.'
+        ],
+        trap: 'These are currently proposed Bills tabled in Parliament (not yet enacted Acts), and they are administered by DPIIT/CGPDTM under the Ministry of Commerce & Industry.',
+        url: CHANNEL_URL
+      },
+      {
+        id: 'ca-12',
+        title: '5-Year Countervailing Duty (CVD) on Bangladesh & Nepal Jute',
+        subject: 'Current Affairs',
+        date: '29 Dec 2026',
+        exams: ['UPSC', 'Banking', 'SSC'],
+        summary: 'India imposed a 5-year Countervailing Duty under Customs Notification No. 06/2026-Customs(CVD) on subsidized jute yarn, twine, sacking, and hessian imports.',
+        points: [
+          'Duty rates: $101.54–$140.04/MT on Bangladesh jute and $54.77–$60.54/MT on Nepal jute to protect ~40 lakh Indian jute farming families.',
+          'Backed domestically by the Jute Packaging Materials (JPM) Act, 1987.',
+          'CVD (Section 9 / WTO SCM Agreement) counters foreign government subsidies; Anti-Dumping Duty (Section 9A) counters below-cost dumping by exporters.'
+        ],
+        trap: 'DGTR (under Commerce Ministry, est. 2018) ONLY investigates and recommends — the Ministry of Finance actually imposes the duty.',
+        url: CHANNEL_URL
+      },
+      {
+        id: 'ca-11',
+        title: 'Fake Loan App Crackdown & RBI Digital Lending Directions 2025',
+        subject: 'Current Affairs',
+        date: '29 Dec 2026',
+        exams: ['Banking', 'UPSC', 'SSC'],
+        summary: 'FM Nirmala Sitharaman reported 674 fraudulent loan apps blocked till Nov 2026 and 8 NBFC licences cancelled, alongside RBI\'s public directory of 3,207 authorised apps.',
+        points: [
+          'RBI Digital Lending Directions require direct Regulated Entity (bank/NBFC) to borrower fund flow, Key Fact Statement (KFS) with APR, and minimum 1-day cooling-off period.',
+          'Lending apps are strictly barred from accessing phone contacts, gallery, or call logs.',
+          'I4C (under MHA) helped decline ~Rs 39,000 Cr in fraud via the Suspect Registry; KYC Amendment effective 1 July 2027 enables money mule suspension.'
+        ],
+        trap: 'Verify any loan app against RBI\'s Public DLA Directory (3,207 authorised apps as of 22 Dec 2026); Sachet is RBI\'s portal for unauthorized financial entities.',
+        url: CHANNEL_URL
+      },
+      {
+        id: 'ca-10',
+        title: 'Madhya Pradesh Uniform Civil Code (UCC) Effective 1 Jan 2027',
+        subject: 'Current Affairs',
+        date: '29 Dec 2026',
+        exams: ['UPSC', 'State PSC', 'SSC'],
+        summary: 'Following Presidential assent on 11 Dec 2026, Madhya Pradesh rolls out its Uniform Civil Code on 1 January 2027, becoming the 4th post-independence state to adopt UCC.',
+        points: [
+          '4th post-independence state after Uttarakhand, Gujarat, and Assam (Goa follows the 1867 Portuguese Civil Code).',
+          'Constitutional basis: Article 44 (DPSP), Seventh Schedule Concurrent List Entry 5, and Articles 200/201 & 254(2) Presidential Assent.',
+          'Mandates 60-day marriage registration, monogamy (banning polygamy & nikah halala), equal inheritance, and 1-month live-in registration (up to 5 yrs jail if already married).'
+        ],
+        trap: 'Scheduled Tribes (STs) are exempted from the Madhya Pradesh UCC provisions, similar to the Uttarakhand UCC framework.',
+        url: CHANNEL_URL
+      },
+      {
+        id: 'ca-09',
+        title: 'SC Ruling on Withdrawal of Criminal Prosecution (Sec 360 BNSS)',
+        subject: 'Current Affairs',
+        date: '29 Dec 2026',
+        exams: ['UPSC', 'State PSC'],
+        summary: 'Justices J.B. Pardiwala and K. Vinod Chandran reinforced strict safeguards for withdrawing criminal cases under Section 360 BNSS 2023 (formerly Section 321 CrPC).',
+        points: [
+          'Requires independent application of mind by the Public Prosecutor (not blind obedience to the state government) PLUS explicit Court consent.',
+          'Section 360 BNSS adds a mandatory Victim Hearing (2nd Proviso) before any withdrawal can be allowed.',
+          'Prior High Court leave is mandatory before withdrawing criminal cases against sitting or former MPs/MLAs.'
+        ],
+        trap: 'Timing matters: withdrawal BEFORE framing of charges results in Discharge, whereas withdrawal AFTER framing of charges results in Acquittal.',
+        url: CHANNEL_URL
+      },
+      {
+        id: 'ca-08',
+        title: 'ISRO Gaganyaan G1 Orbital Module Clears Environmental Tests',
+        subject: 'Current Affairs',
+        date: '29 Dec 2026',
+        exams: ['UPSC', 'SSC', 'CUET', 'State PSC'],
+        summary: 'ISRO\'s Gaganyaan G1 Orbital Module cleared intense vibration (1.48x load, 450+ sensors) and thermovac environmental tests at URSC Bengaluru.',
+        points: [
+          'Completed 138 polarity checks, solar/antenna deployment tests, and Crew Module Uprighting System (CMUS) splashdown validation.',
+          'Scheduled for Jan 2027 Sriharikota dispatch and Q1 2027 uncrewed G1 launch aboard HLVM3 carrying humanoid robot Vyommitra.',
+          'Followed by G2/G3 uncrewed missions leading to Crewed Gaganyaan in H1 2028 (400 km LEO for 3 days — making India the 4th nation).'
+        ],
+        trap: 'G1 is an UNCREWED flight carrying Vyommitra (half-humanoid) on the human-rated LVM3 (HLVM3), not the crewed flight yet.',
+        url: CHANNEL_URL
+      },
+      {
+        id: 'ca-07',
+        title: 'Railways (Amendment) Bill, 2026 Passed by Rajya Sabha',
+        subject: 'Current Affairs',
+        date: '29 Dec 2026',
+        exams: ['UPSC', 'SSC', 'State PSC'],
+        summary: 'Bill No. CVI of 2026 amends the Railways Act 1989 and NIA Act 2008 to regulate Bullet Train/Maglev corridors and curb railway sabotage.',
+        points: [
+          'Defines "Notified Railway" for Bullet Train, Maglev, and Hyperloop corridors with Centre + Maharashtra + Gujarat equity.',
+          'Empowers RPF with civil fines: Rs 2,000 for linen theft, Rs 3,000 for stone-pelting/seat damage, Rs 10,000 for kettles/stoves.',
+          'Adds railway track sabotage to the NIA Act Schedule for specialized national investigation.'
+        ],
+        trap: 'Commission of Railway Safety (CRS) works under the Ministry of Civil Aviation (not Railways), and RPF is a Central force while GRP is State Police.',
+        url: CHANNEL_URL
+      },
+      {
+        id: 'ca-06',
+        title: 'Motor Vehicles (Amendment) Bill, 2026 Sent to Standing Committee',
+        subject: 'Current Affairs',
+        date: '29 Dec 2026',
+        exams: ['UPSC', 'SSC', 'State PSC'],
+        summary: 'Bill No. 185 of 2026 introduces a Driving Licence Points System, graded speeding penalties, and updated age/medical rules.',
+        points: [
+          'Graded speeding rules: warning for up to 20% over limit, double fine for over 50% excess speed.',
+          'Permits age 16–17 riders on e-bikes up to 1,500W / 40 kmph; raises mandatory medical certificate age from 40 to 60 and adds a 75+ driving test.',
+          'Enhances MACT interim relief and raises the appeal threshold to Rs 5 lakh.'
+        ],
+        trap: 'Mechanically propelled vehicles fall under the Concurrent List, whereas National Highways fall under the Union List.',
+        url: CHANNEL_URL
+      },
+      {
+        id: 'ca-05',
+        title: 'India\'s SHANTI Act, 2025: Civil Nuclear Energy Overhaul',
+        subject: 'Current Affairs',
+        date: '29 Dec 2026',
+        exams: ['UPSC', 'State PSC'],
+        summary: 'Effective 24 December 2026, the SHANTI Act replaces both the Atomic Energy Act 1962 and CLNDA 2010 to target 100 GW nuclear capacity by 2047.',
+        points: [
+          'Backs Rs 20,000 Cr mission for 5 indigenous Small Modular Reactors (SMRs) by 2033.',
+          'Introduces graded operator liability (Rs 100 Cr to Rs 3,000 Cr) and contract-based supplier recourse.',
+          'Grants statutory status to the Atomic Energy Regulatory Board (AERB) with an APTEL -> Supreme Court appeal path.'
+        ],
+        trap: 'Replaces TWO older laws (Atomic Energy Act 1962 + CLNDA 2010) and gives AERB full statutory status.',
+        url: CHANNEL_URL
+      },
+      {
+        id: 'ca-04',
+        title: 'Union Cabinet Approves Model BIT 4.0',
+        subject: 'Current Affairs',
+        date: '29 Dec 2026',
+        exams: ['UPSC', 'Banking'],
+        summary: 'India modernized its Bilateral Investment Treaty (BIT) framework to attract foreign capital while preserving sovereign tax rights.',
+        points: [
+          'Cuts Exhaustion of Local Remedies (ELR) waiting period from 5 years down to 1 year.',
+          'Extends the Sunset Clause from 5 years to 10 years for existing investments.',
+          'Keeps taxation strictly excluded from BIT arbitration, routing tax disputes under bilateral DTAAs.'
+        ],
+        trap: 'India is NOT a member of ICSID (International Centre for Settlement of Investment Disputes), even under Model BIT 4.0.',
+        url: CHANNEL_URL
+      },
+      {
+        id: 'ca-03',
+        title: 'RBI Digital Payments Customer Protection Directions 2026',
+        subject: 'Current Affairs',
+        date: '29 Dec 2026',
+        exams: ['Banking', 'UPSC', 'SSC'],
+        summary: 'Under circular RBI/DPSS/2026-27/484 (PSS Act 2007), RBI tightened auto-reversal timelines and mandatory Rs 100/day delay compensation.',
+        points: [
+          'Automatic Rs 100/day compensation credited directly to the customer if failed UPI/IMPS/card reversals exceed timelines.',
+          'Distinguishes T+1 calendar day (failed UPI/instant reversals) vs T+5 calendar days (ATM/merchant disputes).',
+          'Issued under the Payment and Settlement Systems (PSS) Act, 2007.'
+        ],
+        trap: 'Timelines are counted in CALENDAR days (not working days), and compensation is automatic without filing a separate claim.',
+        url: CHANNEL_URL
+      },
+      {
+        id: 'ca-02',
+        title: 'India-Bangladesh Extradition Treaty (2013/2016) & Articles 6 & 8',
+        subject: 'Current Affairs',
+        date: '29 Dec 2026',
+        exams: ['UPSC', 'State PSC'],
+        summary: 'Explains the legal clauses governing extradition requests between India and Bangladesh amid border and diplomatic developments.',
+        points: [
+          'Signed in 2013 and amended in 2016 to speed up extradition using arrest warrants instead of full prima facie evidence.',
+          'Article 6: Political Offence Exception (excluding murder, terrorism, and violent crimes).',
+          'Article 8: Grounds for refusal if request is not made in good faith in the interests of justice.'
+        ],
+        trap: 'Under the 2016 amendment, a court-issued arrest warrant suffices for extradition requests — yet Articles 6 and 8 still allow legal refusal.',
+        url: CHANNEL_URL
+      },
+      {
+        id: 'ca-01',
+        title: 'Pumped Hydro Storage (Giant Water Battery) — 92 GWh VGF Scheme',
+        subject: 'Current Affairs',
+        date: '28 Dec 2026',
+        exams: ['UPSC', 'SSC', 'State PSC'],
+        summary: 'India\'s 92 GWh Viability Gap Funding (VGF) energy storage push compares Pumped Hydro Storage (60 GWh) against Battery Energy Storage Systems (30 GWh).',
+        points: [
+          'Pumped Hydro pumps water uphill using surplus daytime solar power and releases it through turbines at night.',
+          'Offers 40–60 year lifespan and zero lithium import dependence compared to chemical BESS batteries.',
+          'Highlights projects like Tarali and environmental balancing around Western Ghats Ecologically Sensitive Zones (ESZ).'
+        ],
+        trap: 'Pumped Hydro is a net energy STORAGE system (consuming slightly more power pumping up than generated coming down), valued for grid stability and peak shifting.',
+        url: CHANNEL_URL
+      },
+
+      // === POLITY (12) ===
+      {
+        id: 'pol-12',
+        title: 'Pardoning Power: President (Art 72) vs Governor (Art 161)',
+        subject: 'Polity',
+        date: 'Core Concept',
+        exams: ['UPSC', 'State PSC', 'SSC', 'CUET'],
+        summary: 'Compares the 5 mercy powers of the President and Governor, Court Martial & death sentence limits, and Supreme Court judicial review.',
+        points: [
+          '5 Mercy Forms: Pardon (complete absolution), Commutation (lighter form), Remission (shorter period), Respite (lesser sentence for special fact like pregnancy), Reprieve (temporary stay).',
+          'Only the President can pardon a Death Sentence or a Court Martial punishment.',
+          'Governor can commute, remit, or suspend a death sentence under state law, but CANNOT pardon it.',
+          'Maru Ram (1980) & Epuru Sudhakar (2006): Pardoning power is exercised on Council of Ministers\' advice and is subject to limited judicial review.'
+        ],
+        trap: 'Pardoning power is NOT a discretionary personal power of the President/Governor — it is bound by the aid and advice of the Council of Ministers.',
+        url: CHANNEL_URL
+      },
+      {
+        id: 'pol-11',
+        title: '73rd vs 74th Constitutional Amendment (Panchayats & Municipalities)',
+        subject: 'Polity',
+        date: 'Core Concept',
+        exams: ['UPSC', 'SSC', 'State PSC', 'CUET'],
+        summary: 'Breaks down Part IX (11th Schedule, 29 subjects) vs Part IXA (12th Schedule, 18 subjects) that constitutionalized grassroots democracy in 1992.',
+        points: [
+          '73rd Amendment (Part IX, Art 243–243O, 11th Schedule): 3-tier Panchayati Raj (Village, Intermediate, District), 29 functional items.',
+          '74th Amendment (Part IXA, Art 243P–243ZG, 12th Schedule): Nagar Panchayat, Municipal Council, Municipal Corporation, 18 functional items.',
+          'Both mandate 5-year terms, minimum 1/3rd reservation for women, State Election Commission, and State Finance Commission.'
+        ],
+        trap: 'Intermediate-level Panchayat is optional for states with population below 20 lakh, and elections are conducted by the State Election Commission — NOT the ECI.',
+        url: CHANNEL_URL
+      },
+      {
+        id: 'pol-10',
+        title: 'Anti-Defection Law (10th Schedule & 52nd Amendment)',
+        subject: 'Polity',
+        date: 'Core Concept',
+        exams: ['UPSC', 'State PSC', 'SSC'],
+        summary: 'Explains how MPs and MLAs are disqualified for switching parties, defying party whips, or the 2/3rd merger exception.',
+        points: [
+          'Added by the 52nd Amendment Act (1985); 91st Amendment (2003) abolished the 1/3rd split exemption.',
+          'Grounds: voluntarily giving up party membership, voting/abstaining against whip without permission, independent joining a party, or nominated member joining a party after 6 months.',
+          'Presiding Officer (Speaker/Chairman) decides disqualification; Kihoto Hollohan (1992) made the decision subject to judicial review.'
+        ],
+        trap: 'Nominated members CAN join a political party within 6 months of taking their seat without disqualification — they are disqualified only if they join AFTER 6 months.',
+        url: CHANNEL_URL
+      },
+      {
+        id: 'pol-09',
+        title: 'President\'s Veto Power (Article 111)',
+        subject: 'Polity',
+        date: 'Core Concept',
+        exams: ['UPSC', 'State PSC', 'SSC'],
+        summary: 'Covers Absolute, Suspensive, and Pocket Veto powers of the President of India — and why India lacks Qualified Veto.',
+        points: [
+          'Absolute Veto: withholding assent (typically for Private Member Bills or when Cabinet resigns).',
+          'Suspensive Veto: returning an Ordinary Bill once for reconsideration; if passed again by simple majority, President MUST assent.',
+          'Pocket Veto: taking no action indefinitely (no time limit in Constitution, unlike US President\'s 10-day limit).'
+        ],
+        trap: 'President has NO Veto over Constitutional Amendment Bills (24th Amendment 1971 made assent obligatory) and cannot use Suspensive Veto on Money Bills.',
+        url: CHANNEL_URL
+      },
+      {
+        id: 'pol-08',
+        title: 'Basic Structure Doctrine (Kesavananda Bharati 1973)',
+        subject: 'Polity',
+        date: 'Core Concept',
+        exams: ['UPSC', 'State PSC', 'CUET'],
+        summary: 'How a 13-judge Supreme Court bench ruled 7:6 that Parliament can amend any part of the Constitution under Article 368 except its Basic Structure.',
+        points: [
+          'Decided on 24 April 1973 — largest-ever 13-judge bench in Indian judicial history (7:6 majority).',
+          'Overruled Golaknath (1967) by allowing Fundamental Rights amendments, while inventing the Basic Structure limit.',
+          'Key elements include Judicial Review, Secularism, Federalism, Free & Fair Elections, and Separation of Powers.'
+        ],
+        trap: 'The term "Basic Structure" is NOT mentioned anywhere in the text of the Constitution of India — it is purely a judicial innovation.',
+        url: CHANNEL_URL
+      },
+      {
+        id: 'pol-07',
+        title: 'No-Confidence Motion (Article 75)',
+        subject: 'Polity',
+        date: 'Core Concept',
+        exams: ['UPSC', 'SSC', 'State PSC'],
+        summary: 'Why a No-Confidence Motion can only be moved in the Lok Sabha, needs 50 MPs\' support, and tests collective responsibility.',
+        points: [
+          'Article 75(3): Council of Ministers is collectively responsible to the Lok Sabha.',
+          'Requires support of at least 50 Lok Sabha MPs to be admitted (Rule 198 of Lok Sabha Rules).',
+          'Moved against the ENTIRE Council of Ministers — no specific reason needs to be stated.'
+        ],
+        trap: 'The phrase "No-Confidence Motion" is NOT mentioned in the Constitution; it comes from Lok Sabha Rules, unlike Censure Motion which requires specific reasons.',
+        url: CHANNEL_URL
+      },
+      {
+        id: 'pol-06',
+        title: 'Constitutional vs Statutory vs Extra-Constitutional Bodies',
+        subject: 'Polity',
+        date: 'Core Concept',
+        exams: ['UPSC', 'SSC', 'Banking', 'State PSC'],
+        summary: 'Clear classification of India\'s top institutions by whether they derive power from the Constitution, an Act of Parliament, or an Executive resolution.',
+        points: [
+          'Constitutional Bodies: ECI (Art 324), UPSC (Art 315), CAG (Art 148), Finance Commission (Art 280), GST Council (Art 279A).',
+          'Statutory Bodies: SEBI, RBI, NHRC, CIC, Lokpal, PFRDA (created by Acts of Parliament).',
+          'Non-Statutory / Executive Bodies: NITI Aayog (Cabinet resolution, 1 Jan 2015).'
+        ],
+        trap: 'NITI Aayog and CBI are NEITHER constitutional NOR purely statutory bodies (CBI derives investigative powers from DSPE Act 1946).',
+        url: CHANNEL_URL
+      },
+      {
+        id: 'pol-05',
+        title: '12 Schedules of the Indian Constitution (TEARS OF OLD PM)',
+        subject: 'Polity',
+        date: 'Core Concept',
+        exams: ['SSC', 'UPSC', 'CUET', 'State PSC'],
+        summary: 'Master all 12 Schedules in 60 seconds using the classic TEARS OF OLD PM memory framework.',
+        points: [
+          'T-E-A-R-S: Territories (1), Emoluments (2), Affirmations/Oaths (3), Rajya Sabha seats (4), Scheduled Areas (5).',
+          'O-F: Other Tribal Areas — AMTM: Assam, Meghalaya, Tripura, Mizoram (6), Federal Lists — Union/State/Concurrent (7).',
+          'O-L-D-P-M: Official Languages — 22 (8), Land Reforms (9), Defection (10), Panchayats (11), Municipalities (12).'
+        ],
+        trap: '6th Schedule covers ONLY 4 North-Eastern states (Assam, Meghalaya, Tripura, Mizoram) — Manipur and Nagaland are NOT in the 6th Schedule!',
+        url: CHANNEL_URL
+      },
+      {
+        id: 'pol-04',
+        title: '42nd Amendment (1976) vs 44th Amendment (1978)',
+        subject: 'Polity',
+        date: 'Core Concept',
+        exams: ['UPSC', 'SSC', 'State PSC'],
+        summary: 'How the 42nd "Mini-Constitution" centralized power during the Emergency and how the 44th Amendment restored democratic safeguards.',
+        points: [
+          '42nd Amendment added Socialist, Secular, Integrity to Preamble, Fundamental Duties (Part IVA, Art 51A), and moved 5 subjects (including Education & Forests) to Concurrent List.',
+          '44th Amendment replaced "Internal Disturbance" with "Armed Rebellion" for Art 352 and required written Cabinet recommendation.',
+          '44th Amendment moved Right to Property from Fundamental Right (Art 31) to Legal Right (Art 300A) and made Art 20 & 21 non-suspendable.'
+        ],
+        trap: 'Articles 20 and 21 can NEVER be suspended even during a National Emergency — this safeguard was introduced by the 44th Amendment.',
+        url: CHANNEL_URL
+      },
+      {
+        id: 'pol-03',
+        title: 'Money Bill (Article 110) vs Ordinary Bill (Article 107)',
+        subject: 'Polity',
+        date: 'Core Concept',
+        exams: ['UPSC', 'SSC', 'State PSC'],
+        summary: 'Exact procedural differences between Money Bills and Ordinary Bills in Parliament — and why Rajya Sabha has limited power on Money Bills.',
+        points: [
+          'Money Bill can ONLY be introduced in Lok Sabha with prior President recommendation.',
+          'Rajya Sabha cannot amend or reject a Money Bill — it can hold it for maximum 14 days.',
+          'No Joint Sitting (Article 108) is allowed for a Money Bill or Constitutional Amendment Bill.'
+        ],
+        trap: 'The Speaker of the Lok Sabha has final authority to certify whether a Bill is a Money Bill — not the President or Finance Minister.',
+        url: CHANNEL_URL
+      },
+      {
+        id: 'pol-02',
+        title: 'Emergency Provisions: Articles 352, 356 & 360',
+        subject: 'Polity',
+        date: 'Core Concept',
+        exams: ['UPSC', 'SSC', 'State PSC', 'CUET'],
+        summary: 'Side-by-side breakdown of National Emergency, President\'s Rule, and Financial Emergency — approval timelines, majorities, and history.',
+        points: [
+          'National Emergency (Art 352): War, External Aggression, or Armed Rebellion; Parliamentary approval within 1 month by Special Majority; imposed 3 times (1962, 1971, 1975).',
+          'President\'s Rule (Art 356): Failure of constitutional machinery in a state; approval within 2 months by Simple Majority; max 3 years.',
+          'Financial Emergency (Art 360): Approval within 2 months by Simple Majority; NEVER imposed in India.'
+        ],
+        trap: 'Approval deadline is 1 month for National Emergency (Art 352) vs 2 months for President\'s Rule (Art 356) and Financial Emergency (Art 360).',
+        url: CHANNEL_URL
+      },
+      {
+        id: 'pol-01',
+        title: '5 Constitutional Writs: Supreme Court (Art 32) vs High Court (Art 226)',
+        subject: 'Polity',
+        date: 'Core Concept',
+        exams: ['UPSC', 'SSC', 'State PSC', 'CUET'],
+        summary: 'Understand Habeas Corpus, Mandamus, Prohibition, Certiorari, and Quo Warranto — and why High Courts have wider writ jurisdiction.',
+        points: [
+          'Habeas Corpus ("have the body"), Mandamus ("we command"), Prohibition ("forbid"), Certiorari ("to be certified/quash"), Quo Warranto ("by what authority").',
+          'Article 32 (SC) is itself a Fundamental Right — Dr. B.R. Ambedkar called it the "Heart and Soul" of the Constitution.',
+          'Article 226 (HC) covers both Fundamental Rights AND other legal rights.'
+        ],
+        trap: 'High Court writ jurisdiction (Art 226) is WIDER than Supreme Court (Art 32) because High Courts can issue writs for ordinary legal rights too.',
+        url: CHANNEL_URL
+      },
+
+      // === ECONOMY & BANKING (12) ===
+      {
+        id: 'eco-12',
+        title: 'Fiscal vs Revenue vs Primary Deficit & FRBM Act 2003',
+        subject: 'Economy & Banking',
+        date: 'Core Concept',
+        exams: ['UPSC', 'Banking', 'SSC', 'State PSC'],
+        summary: 'Decodes India\'s Budget 2026-27 BE targets (4.3% FD, 1.5% RD, 0.7% PD), Capex vs Revenue borrowing, and the FRBM Escape Clause.',
+        points: [
+          'Fiscal Deficit = Total Expenditure minus Total Non-Debt Receipts (equals government\'s total borrowing need).',
+          'Revenue Deficit = Revenue Expenditure minus Revenue Receipts (borrowing for day-to-day consumption rather than Capex).',
+          'Primary Deficit = Fiscal Deficit minus Interest Payments (shows borrowing excluding past debt interest).',
+          'Article 112 mandates the Annual Financial Statement; FRBM Act 2003 provides a 0.5% Escape Clause; N.K. Singh Committee recommended 60% Debt-to-GDP.'
+        ],
+        trap: 'Zero Primary Deficit does NOT mean zero borrowing — it means the government is borrowing ONLY to pay interest on past loans.',
+        url: CHANNEL_URL
+      },
+      {
+        id: 'eco-11',
+        title: 'RBI Monetary Policy: Repo Rate, CRR, SLR & SDF',
+        subject: 'Economy & Banking',
+        date: 'Core Concept',
+        exams: ['Banking', 'UPSC', 'SSC'],
+        summary: 'How RBI\'s 6-member Monetary Policy Committee (MPC) controls inflation and liquidity using Repo, Reverse Repo, SDF, CRR, and SLR.',
+        points: [
+          'Repo Rate: rate at which commercial banks borrow short-term funds from RBI against G-Secs.',
+          'CRR (Cash Reserve Ratio): % of NDTL kept as cash with RBI (earns ZERO interest).',
+          'SLR (Statutory Liquidity Ratio): % of NDTL kept by banks themselves in cash, gold, or approved G-Secs (earns return).',
+          'SDF (Standing Deposit Facility): floor of the LAF corridor where banks park surplus funds with RBI WITHOUT collateral.'
+        ],
+        trap: 'CRR earns ZERO interest for banks, whereas SLR earns returns — and SDF requires NO collateral from RBI unlike Reverse Repo.',
+        url: CHANNEL_URL
+      },
+      {
+        id: 'eco-10',
+        title: 'How UPI Works in 2 Seconds (NPCI & Zero MDR)',
+        subject: 'Economy & Banking',
+        date: 'Core Concept',
+        exams: ['Banking', 'SSC', 'UPSC'],
+        summary: 'Traces the real-time 4-party routing behind every UPI scan via NPCI\'s switch and explains Zero MDR policy.',
+        points: [
+          'Built by NPCI (National Payments Corporation of India) on top of the IMPS rail.',
+          '4-Party Flow: Payer PSP App -> Remitter Bank -> NPCI Central Switch -> Beneficiary Bank -> Payee Confirmation.',
+          'Zero MDR (Merchant Discount Rate) on UPI P2M transactions helps mass merchant adoption across India.'
+        ],
+        trap: 'NPCI is a not-for-profit Section 8 company promoted by RBI and IBA — UPI settles bank-to-bank directly without holding funds in an app wallet.',
+        url: CHANNEL_URL
+      },
+      {
+        id: 'eco-09',
+        title: 'Why the Indian Rupee Falls Against the US Dollar',
+        subject: 'Economy & Banking',
+        date: 'Core Concept',
+        exams: ['UPSC', 'Banking', 'SSC'],
+        summary: 'Explains exchange rate demand-supply mechanics, oil import bills, FPI outflows, US Fed rates, and RBI forex intervention.',
+        points: [
+          'Higher crude oil/gold imports and FPI equity outflows increase Dollar demand, weakening the Rupee.',
+          'US Federal Reserve rate hikes pull global capital toward US Treasury bonds.',
+          'RBI uses Forex Reserves to sell Dollars and curb excessive volatility (Managed Float, not a fixed peg).'
+        ],
+        trap: 'Depreciation (market-driven fall) is different from Devaluation (official government/central bank reduction under a fixed rate system).',
+        url: CHANNEL_URL
+      },
+      {
+        id: 'eco-08',
+        title: 'Why Petrol & Diesel Are Outside GST (Article 279A)',
+        subject: 'Economy & Banking',
+        date: 'Core Concept',
+        exams: ['UPSC', 'SSC', 'Banking'],
+        summary: 'Why 5 petroleum products and alcohol for human consumption remain taxed via Central Excise + State VAT instead of GST.',
+        points: [
+          'Article 279A(5) lists 5 petroleum items (crude, petrol, diesel, ATF, natural gas) to be brought into GST only when GST Council recommends.',
+          'States rely heavily on fuel VAT + alcohol excise for autonomous fiscal revenue.',
+          'GST Council requires a 3/4th weighted majority (Centre has 1/3rd weight, States combined have 2/3rd weight).'
+        ],
+        trap: 'Alcohol for human consumption is constitutionally EXCLUDED from GST, whereas petrol & diesel are included in the Constitution but kept at zero/deferred date by GST Council.',
+        url: CHANNEL_URL
+      },
+      {
+        id: 'eco-07',
+        title: 'Sensex (BSE 30) vs Nifty 50 (NSE 50)',
+        subject: 'Economy & Banking',
+        date: 'Core Concept',
+        exams: ['Banking', 'SSC', 'CUET'],
+        summary: 'Compares India\'s two benchmark stock market indices, their exchanges, base years, and free-float market cap weighting.',
+        points: [
+          'Sensex: Bombay Stock Exchange (BSE, Asia\'s oldest est. 1875), tracks 30 blue-chip companies, base year 1978-79 (base value 100).',
+          'Nifty 50: National Stock Exchange (NSE, est. 1992), tracks 50 major companies across sectors, base year 1995 (base value 1,000).',
+          'Both use Free-Float Market Capitalization methodology and are regulated by SEBI.'
+        ],
+        trap: 'Sensex tracks 30 stocks (base 100) while Nifty tracks 50 stocks (base 1,000) — a higher Sensex index number does NOT mean BSE is bigger than NSE.',
+        url: CHANNEL_URL
+      },
+      {
+        id: 'eco-06',
+        title: 'Why RBI Cannot Print Unlimited Notes (MRS Rs 200 Cr & Rs 1 Note)',
+        subject: 'Economy & Banking',
+        date: 'Core Concept',
+        exams: ['Banking', 'UPSC', 'SSC'],
+        summary: 'Explains hyperinflation, RBI\'s Minimum Reserve System (1956), and who actually issues the Rs 1 note and coins.',
+        points: [
+          'Printing money without matching real goods/services triggers hyperinflation (too much money chasing too few goods).',
+          'RBI follows the Minimum Reserve System (MRS, since 1956): must maintain Rs 200 Cr reserve (minimum Rs 115 Cr gold + Rs 85 Cr foreign securities).',
+          'RBI has sole authority to issue banknotes from Rs 2 to Rs 10,000 under Section 22 of the RBI Act, 1934.'
+        ],
+        trap: 'The Rs 1 note and ALL coins are issued by the Ministry of Finance (Government of India) and signed by the Finance Secretary — NOT the RBI Governor!',
+        url: CHANNEL_URL
+      },
+      {
+        id: 'eco-05',
+        title: 'NEFT vs RTGS vs IMPS vs UPI Limits & Timings',
+        subject: 'Economy & Banking',
+        date: 'Core Concept',
+        exams: ['Banking', 'SSC'],
+        summary: 'Side-by-side comparison of India\'s 4 major electronic fund transfer rails, settlement speeds, and minimum/maximum limits.',
+        points: [
+          'NEFT (RBI): 24x7 half-hourly batches, no min/max limit.',
+          'RTGS (RBI): Real-time gross settlement for high-value transfers, minimum Rs 2 lakh, no upper cap, 24x7.',
+          'IMPS (NPCI): Instant 24x7 transfer up to Rs 5 lakh per transaction.',
+          'UPI (NPCI): Instant 24x7, standard Rs 1 lakh/day (up to Rs 5 lakh for tax, hospitals, education, IPOs).'
+        ],
+        trap: 'RTGS has a MINIMUM threshold of Rs 2 lakh, while NEFT and RTGS are operated by RBI and IMPS/UPI are operated by NPCI.',
+        url: CHANNEL_URL
+      },
+      {
+        id: 'eco-04',
+        title: 'IMF vs World Bank vs WTO',
+        subject: 'Economy & Banking',
+        date: 'Core Concept',
+        exams: ['UPSC', 'Banking', 'SSC', 'CUET'],
+        summary: 'Distinguishes the mandates, headquarters, and flagship reports of the Bretton Woods twins and the World Trade Organization.',
+        points: [
+          'IMF (HQ: Washington DC, 1944): Balance of Payments crisis lending & macro stability; publishes World Economic Outlook & SDRs.',
+          'World Bank (HQ: Washington DC, 1944): Long-term development loans (IBRD + IDA); publishes World Development Report.',
+          'WTO (HQ: Geneva, 1 Jan 1995 via Marrakesh Agreement replacing GATT): Global trade rules & dispute settlement.'
+        ],
+        trap: 'IMF & World Bank are the Bretton Woods twins (1944, Washington DC), while WTO was formed in 1995 in Geneva — NOT at Bretton Woods.',
+        url: CHANNEL_URL
+      },
+      {
+        id: 'eco-03',
+        title: 'Direct vs Indirect Tax & India\'s GST Structure',
+        subject: 'Economy & Banking',
+        date: 'Core Concept',
+        exams: ['UPSC', 'SSC', 'Banking'],
+        summary: 'Explains incidence vs impact of taxation, progressive vs regressive nature, and CGST/SGST/IGST destination-based taxation.',
+        points: [
+          'Direct Tax (Income Tax, Corporate Tax): impact and incidence fall on the SAME person; progressive in nature.',
+          'Indirect Tax (GST, Customs): burden is shifted to the final consumer; regressive in nature.',
+          'GST (101st Amendment, 1 July 2017): destination-based consumption tax split into CGST, SGST/UTGST, and IGST.'
+        ],
+        trap: 'GST is a DESTINATION-based tax (revenue goes to the consuming state), NOT an origin-based tax.',
+        url: CHANNEL_URL
+      },
+      {
+        id: 'eco-02',
+        title: 'GDP vs GNP vs NNP (Real vs Nominal & GDP Deflator)',
+        subject: 'Economy & Banking',
+        date: 'Core Concept',
+        exams: ['UPSC', 'SSC', 'Banking', 'CUET'],
+        summary: 'Clarifies territory vs nationality in national income accounting and why Real GDP removes inflation distortion.',
+        points: [
+          'GDP = total final goods & services produced WITHIN India\'s domestic territory (regardless of nationality).',
+          'GNP = GDP + Net Factor Income from Abroad (NFIA); NNP = GNP minus Depreciation.',
+          'Real GDP uses constant base-year prices; Nominal GDP uses current market prices; GDP Deflator = (Nominal / Real) x 100.'
+        ],
+        trap: 'NNP at Factor Cost is officially called National Income (NI) in Indian textbooks.',
+        url: CHANNEL_URL
+      },
+      {
+        id: 'eco-01',
+        title: 'CPI vs WPI Inflation in India',
+        subject: 'Economy & Banking',
+        date: 'Core Concept',
+        exams: ['UPSC', 'Banking', 'SSC'],
+        summary: 'Why RBI tracks CPI (Combined) instead of WPI for inflation targeting (4% +/- 2%) and how their baskets differ.',
+        points: [
+          'CPI (Retail inflation, compiled by NSO/MoSPI): includes both Goods AND Services; food & beverages carry ~45.86% weight.',
+          'WPI (Wholesale inflation, compiled by Office of Economic Adviser, Commerce Ministry): tracks GOODS ONLY (no services); manufactured products carry ~64.2% weight.',
+          'RBI adopted CPI (Combined) as its nominal anchor on Urjit Patel Committee recommendations.'
+        ],
+        trap: 'WPI does NOT include services (like healthcare, education, housing), whereas CPI includes both goods and services.',
+        url: CHANNEL_URL
+      },
+
+      // === GEOGRAPHY (9) ===
+      {
+        id: 'geo-09',
+        title: 'Earthquake Waves (P, S, L) & Seismic Shadow Zones',
+        subject: 'Geography',
+        date: 'Core Concept',
+        exams: ['UPSC', 'SSC', 'State PSC', 'CUET'],
+        summary: 'NCERT Physical Geography explainer on P-waves vs S-waves, why the S-wave shadow zone proves Earth\'s Liquid Outer Core, and Richter vs Mercalli scales.',
+        points: [
+          'P-waves (Primary, longitudinal) travel fastest through solids, liquids & gases; S-waves (Secondary, transverse) travel through SOLIDS ONLY.',
+          'Surface L-waves arrive last and cause maximum destruction.',
+          'Shadow Zones (NCERT): Common shadow zone is 105°–145°; S-wave shadow zone beyond 105° covers over 40% of Earth, proving the Liquid Outer Core at 2,900 km depth.',
+          'Focus (Hypocentre) is underground origin; Epicentre is directly above on surface.'
+        ],
+        trap: 'Richter Scale measures Magnitude (energy released, 0–10 logarithmic), while Mercalli Scale measures Intensity (visible damage, I–XII, Isoseismal lines).',
+        url: CHANNEL_URL
+      },
+      {
+        id: 'geo-08',
+        title: 'Western Ghats vs Eastern Ghats (Passes, Peaks & Panels)',
+        subject: 'Geography',
+        date: 'Core Concept',
+        exams: ['UPSC', 'State PSC', 'SSC'],
+        summary: 'Compares continuous Sahyadri (~1,600 km, 6 states) against discontinuous Eastern Ghats (5 states), orographic rainfall, and Gadgil vs Kasturirangan panels.',
+        points: [
+          'Western Ghats trigger heavy orographic rainfall (250–400+ cm) creating the Deccan rain-shadow; UNESCO World Heritage Site (2012).',
+          'Meeting point: Nilgiri Hills (Doddabetta 2,637 m). Highest peaks: Anamudi (2,695 m, WG) vs Jindhagada/Arma Konda (1,690 m, EG; old NCERT: Mahendragiri 1,501 m).',
+          'Key WG Passes (N to S): Thal Ghat, Bhor Ghat, Palghat Gap, Shencottah Gap.',
+          'Conservation panels: Gadgil (2011) proposed 64% ESA vs Kasturirangan (2013) ~37% ESA.'
+        ],
+        trap: 'Western Ghats are higher and continuous (crossed only via passes), while Eastern Ghats are lower and heavily dissected by East-flowing rivers (Mahanadi, Godavari, Krishna, Kaveri).',
+        url: CHANNEL_URL
+      },
+      {
+        id: 'geo-07',
+        title: 'Tropic of Cancer in India (8 States & Mahi River)',
+        subject: 'Geography',
+        date: 'Core Concept',
+        exams: ['SSC', 'UPSC', 'State PSC', 'CUET'],
+        summary: 'Maps all 8 Indian states crossed by 23.5° N from West to East plus the famous Ranchi and Mahi River exam favorites.',
+        points: [
+          '8 States (West to East): Gujarat, Rajasthan, Madhya Pradesh, Chhattisgarh, Jharkhand, West Bengal, Tripura, Mizoram.',
+          'Ranchi (Jharkhand) is the state capital located closest to the Tropic of Cancer.',
+          'Mahi River is the ONLY river in India that cuts the Tropic of Cancer TWICE.'
+        ],
+        trap: 'Tripura and Mizoram are the ONLY two North-Eastern states crossed by the Tropic of Cancer — Manipur is NOT on it.',
+        url: CHANNEL_URL
+      },
+      {
+        id: 'geo-06',
+        title: 'Why India Has One Time Zone (IST 82.5° E & Chaibagan Time)',
+        subject: 'Geography',
+        date: 'Core Concept',
+        exams: ['UPSC', 'SSC', 'State PSC'],
+        summary: 'Explains India\'s ~30° longitudinal span (~2-hour sunrise gap between Arunachal and Gujarat) and the IST 82°30\' E meridian.',
+        points: [
+          'IST is UTC +5:30 based on 82°30\' E longitude passing near Mirzapur (Uttar Pradesh).',
+          'Crosses 5 states: Uttar Pradesh, Madhya Pradesh, Chhattisgarh, Odisha, and Andhra Pradesh.',
+          'Assam tea gardens historically used "Chaibagan Time" (1 hour ahead of IST) to save daylight.'
+        ],
+        trap: 'IST meridian (82.5° E) passes through 5 states (UP, MP, Chhattisgarh, Odisha, AP) — Bihar and Jharkhand are NOT among them.',
+        url: CHANNEL_URL
+      },
+      {
+        id: 'geo-05',
+        title: 'El Nino vs La Nina & Indian Monsoon Impact',
+        subject: 'Geography',
+        date: 'Core Concept',
+        exams: ['UPSC', 'State PSC', 'SSC'],
+        summary: 'How Pacific Ocean warming (El Nino) weakens Walker Circulation and Indian Monsoon, while cooling (La Nina) boosts rainfall.',
+        points: [
+          'El Nino: abnormal warming of central/eastern Equatorial Pacific -> weaker trade winds -> higher drought risk in India.',
+          'La Nina: abnormal cooling of eastern Pacific -> stronger trade winds -> surplus monsoon rainfall in India.',
+          'Indian Ocean Dipole (Positive IOD) can partially offset an El Nino year.'
+        ],
+        trap: 'El Nino does not guarantee drought every single time — a Positive Indian Ocean Dipole (IOD) can still bring normal Indian monsoon rains.',
+        url: CHANNEL_URL
+      },
+      {
+        id: 'geo-04',
+        title: 'Major Soils of India (Alluvial, Black, Red & Laterite)',
+        subject: 'Geography',
+        date: 'Core Concept',
+        exams: ['UPSC', 'SSC', 'CUET'],
+        summary: 'Quick classification of India\'s key ICAR soil groups, their mineral deficiencies, and signature crops.',
+        points: [
+          'Alluvial Soil (~40%+ area): Indo-Gangetic plains; Khadar (new, fertile) vs Bhangar (old, kankar nodules).',
+          'Black / Regur Soil: Deccan Trap basalt; self-ploughing clay cracks when dry; ideal for cotton.',
+          'Laterite Soil: formed by intense leaching under high heat & rainfall; ideal for cashew, tea, coffee.'
+        ],
+        trap: 'Almost ALL Indian soils are generally deficient in Nitrogen and Humus, while Black soil is rich in lime, iron, magnesia, and alumina.',
+        url: CHANNEL_URL
+      },
+      {
+        id: 'geo-03',
+        title: '5 Layers of Earth\'s Atmosphere (Troposphere to Exosphere)',
+        subject: 'Geography',
+        date: 'Core Concept',
+        exams: ['SSC', 'UPSC', 'CUET'],
+        summary: 'Temperature trends and signature phenomena across Troposphere, Stratosphere, Mesosphere, Thermosphere, and Exosphere.',
+        points: [
+          'Troposphere: all weather phenomena; temperature drops with height (Normal Lapse Rate: 6.5°C/km).',
+          'Stratosphere: Ozone layer absorbs UV rays (temp rises); ideal for commercial jet flights.',
+          'Mesosphere: coldest layer where meteors burn up; Thermosphere/Ionosphere reflects radio waves & hosts Auroras.'
+        ],
+        trap: 'Troposphere is THICKER at the Equator (~18 km) than at the Poles (~8 km) due to stronger convectional currents at the Equator.',
+        url: CHANNEL_URL
+      },
+      {
+        id: 'geo-02',
+        title: 'Why Narmada & Tapi Flow Westward (Rift Valleys & Estuaries)',
+        subject: 'Geography',
+        date: 'Core Concept',
+        exams: ['UPSC', 'SSC', 'State PSC'],
+        summary: 'Why most Peninsular rivers flow East into the Bay of Bengal while Narmada and Tapi carve Rift Valleys westward into the Arabian Sea.',
+        points: [
+          'Deccan plateau slopes gently eastward, sending Godavari, Krishna, and Kaveri to the Bay of Bengal.',
+          'Narmada flows in a Rift Valley between Vindhya and Satpura ranges; Tapi flows south of Satpura.',
+          'Hard rocky beds and swift gradient mean Narmada & Tapi form ESTUARIES, not deltas.'
+        ],
+        trap: 'East-flowing Peninsular rivers form Deltas, while West-flowing Narmada and Tapi form Estuaries.',
+        url: CHANNEL_URL
+      },
+      {
+        id: 'geo-01',
+        title: 'Indian Rivers & West-Flowing Trick (SAMANTA)',
+        subject: 'Geography',
+        date: 'Core Concept',
+        exams: ['SSC', 'UPSC', 'State PSC'],
+        summary: 'Distinguishes Himalayan perennial rivers from Peninsular seasonal rivers and memorizes key West-flowing rivers via SAMANTA.',
+        points: [
+          'SAMANTA West-flowing rivers: Sabarmati, Mahi, Narmada, Tapi.',
+          'Himalayan rivers (Indus, Ganga, Brahmaputra) are antecedent, snow+rain fed, and form deep gorges and meanders.',
+          'Godavari is the longest Peninsular river ("Dakshin Ganga").'
+        ],
+        trap: 'Godavari is called "Dakshin Ganga" / "Vridha Ganga", whereas Kaveri is often termed the "Ganga of the South" in cultural context — watch the exact wording in MCQs.',
+        url: CHANNEL_URL
+      },
+
+      // === HISTORY (9) ===
+      {
+        id: 'his-09',
+        title: 'Subsidiary Alliance (1798) vs Doctrine of Lapse (1848) & Awadh Trap',
+        subject: 'History',
+        date: 'Core Concept',
+        exams: ['UPSC', 'SSC', 'State PSC', 'CUET'],
+        summary: 'Contrasts Lord Wellesley\'s indirect control system against Lord Dalhousie\'s direct annexation policy — and clears the classic Awadh 1856 MCQ trap.',
+        points: [
+          'Subsidiary Alliance (1798, Lord Wellesley; French Dupleix 1740s origin): Indian ruler accepts British troops & Resident, loses foreign policy; First state = Hyderabad (1798), then Mysore, Tanjore, Awadh, Peshwa (Bassein 1802).',
+          'Doctrine of Lapse (1848, Lord Dalhousie): direct annexation if ruler dies without natural male heir.',
+          'Chronology: Satara (1848), Jaitpur & Sambalpur (1849), Baghat (1850), Udaipur (1852), Jhansi (1853), Nagpur (1854).'
+        ],
+        trap: 'Awadh (Feb 1856, Nawab Wajid Ali Shah) was NOT annexed under Doctrine of Lapse — it was annexed on the pretext of "Misgovernance / Maladministration"!',
+        url: CHANNEL_URL
+      },
+      {
+        id: 'his-08',
+        title: '4 Buddhist Councils (R-V-P-K / A-K-A-K) & Hinayana vs Mahayana',
+        subject: 'History',
+        date: 'Core Concept',
+        exams: ['UPSC', 'SSC', 'State PSC', 'CUET'],
+        summary: 'Complete memory chart of all 4 Buddhist Councils, patrons, venues, Tripitaka compilation, and the 4th Council split.',
+        points: [
+          'Venues (R-V-P-K): 1st Rajagriha, 2nd Vaishali, 3rd Pataliputra, 4th Kundalvana (Kashmir).',
+          'Patrons (A-K-A-K): Ajatashatru, Kalasoka, Ashoka, Kanishka.',
+          'Tripitaka (Sutta, Vinaya, Abhidhamma) originally compiled in Pali; 4th Council (Kanishka) saw the formal Hinayana vs Mahayana split.'
+        ],
+        trap: 'Abhidhamma Pitaka was compiled at the 3rd Council (Pataliputra under Ashoka), while Sutta & Vinaya Pitakas were compiled at the 1st Council.',
+        url: CHANNEL_URL
+      },
+      {
+        id: 'his-07',
+        title: 'Emperor Ashoka, Kalinga War (261 BCE) & Rock Edicts',
+        subject: 'History',
+        date: 'Core Concept',
+        exams: ['UPSC', 'SSC', 'CUET'],
+        summary: 'How the 261 BCE Kalinga War transformed Ashoka from Bherighosha to Dhammaghosha, recorded in Major Rock Edict XIII.',
+        points: [
+          'Major Rock Edict XIII describes the horror and remorse of the Kalinga War.',
+          'James Prinsep deciphered Ashoka\'s Brahmi script in 1837.',
+          'Maski & Gujarra edicts explicitly mention the name "Ashoka" (most use "Devanampiya Piyadassi").'
+        ],
+        trap: 'Ashoka\'s Dhamma was NOT a sectarian Buddhist conversion decree — it was a universal moral code of tolerance, non-violence, and social harmony.',
+        url: CHANNEL_URL
+      },
+      {
+        id: 'his-06',
+        title: 'Dandi March (1930) & Civil Disobedience Movement',
+        subject: 'History',
+        date: 'Core Concept',
+        exams: ['UPSC', 'SSC', 'State PSC'],
+        summary: 'Why Mahatma Gandhi chose salt to spark mass nationwide defiance across 24 days from Sabarmati Ashram to Dandi.',
+        points: [
+          'Started 12 March 1930 with 78 chosen followers; covered ~240 miles (~385 km) in 24 days; broke Salt Law on 6 April 1930.',
+          'Parallel salt marches: C. Rajagopalachari (Vedaranyam, Tamil Nadu), K. Kelappan (Payyanur, Kerala), Sarojini Naidu (Dharasana Satyagraha).',
+          'Led to Gandhi-Irwin Pact (March 1931) and 2nd Round Table Conference.'
+        ],
+        trap: 'Dandi March launched the Civil Disobedience Movement (1930), NOT the Non-Cooperation Movement (1920) or Quit India Movement (1942).',
+        url: CHANNEL_URL
+      },
+      {
+        id: 'his-05',
+        title: 'Why India Celebrates Republic Day on 26 January (Purna Swaraj)',
+        subject: 'History',
+        date: 'Core Concept',
+        exams: ['SSC', 'UPSC', 'CUET'],
+        summary: 'Connects the 1929 Lahore Congress Session to the 2-month wait between Constitution adoption (26 Nov 1949) and enforcement (26 Jan 1950).',
+        points: [
+          'INC Lahore Session (Dec 1929, President Jawaharlal Nehru) passed the Purna Swaraj resolution.',
+          '26 January 1930 was celebrated as the first Purna Swaraj (Independence) Day across India.',
+          'Constitution was adopted on 26 Nov 1949 (Constitution Day) and enforced on 26 Jan 1950 to honour 26 Jan 1930.'
+        ],
+        trap: 'Some provisions (citizenship, elections, provisional parliament) came into force immediately on 26 November 1949 — not all waited until 26 January 1950.',
+        url: CHANNEL_URL
+      },
+      {
+        id: 'his-04',
+        title: 'Indus Valley Civilization: Top Sites & Discoveries',
+        subject: 'History',
+        date: 'Core Concept',
+        exams: ['UPSC', 'SSC', 'CUET'],
+        summary: 'High-yield mapping of Harappa, Mohenjo-daro, Lothal, Dholavira, Kalibangan, and Rakhigarhi.',
+        points: [
+          'Harappa (Ravi, 1921, Daya Ram Sahni); Mohenjo-daro (Indus, 1922, R.D. Banerji — Great Bath, Dancing Girl).',
+          'Lothal (Gujarat): artificial tidal dockyard & bead-making factory.',
+          'Dholavira (Gujarat, UNESCO 2021): unique 3-tier city plan & giant water reservoirs; Kalibangan (Rajasthan): ploughed field & fire altars.'
+        ],
+        trap: 'Indus Valley people knew copper, bronze, gold, and silver — they did NOT know IRON (Iron Age came in Later Vedic period).',
+        url: CHANNEL_URL
+      },
+      {
+        id: 'his-03',
+        title: 'Gandhian Era Timeline (1915–1942)',
+        subject: 'History',
+        date: 'Core Concept',
+        exams: ['UPSC', 'SSC', 'State PSC', 'CUET'],
+        summary: 'Chronological sequence from Champaran, Ahmedabad, and Kheda to Non-Cooperation, Civil Disobedience, and Quit India.',
+        points: [
+          'Early Satyagrahas (CAK): Champaran (1917, Indigo/Tinkathia), Ahmedabad Mill Strike (1918, First Hunger Strike), Kheda (1918, First Non-Cooperation).',
+          'Rowlatt Satyagraha (1919) -> Non-Cooperation (1920–22, withdrawn after Chauri Chaura).',
+          'Civil Disobedience (1930) -> Quit India Movement (8 Aug 1942, "Do or Die").'
+        ],
+        trap: 'Chronology trap: Ahmedabad Mill Strike (Feb–Mar 1918) happened BEFORE Kheda Satyagraha (Mar–Jun 1918) — remember C-A-K!',
+        url: CHANNEL_URL
+      },
+      {
+        id: 'his-02',
+        title: '6 Turning-Point Battles of Indian History',
+        subject: 'History',
+        date: 'Core Concept',
+        exams: ['SSC', 'UPSC', 'State PSC'],
+        summary: 'Fast timeline of Tarain, Panipat (I, II, III), Plassey (1757), and Buxar (1764) — and which battle actually gave Britain real revenue power.',
+        points: [
+          '1st Panipat (1526): Babur defeated Ibrahim Lodi (Mughal Empire founded); 2nd Panipat (1556): Akbar vs Hemu; 3rd Panipat (1761): Abdali vs Marathas.',
+          'Battle of Plassey (1757): Robert Clive defeated Siraj-ud-Daulah via Mir Jafar\'s betrayal.',
+          'Battle of Buxar (1764): Hector Munro defeated combined forces of Mir Qasim, Shuja-ud-Daulah & Shah Alam II -> Treaty of Allahabad (1765) granted Diwani rights.'
+        ],
+        trap: 'Plassey (1757) gave political foothold, but BUXAR (1764) established true British military and revenue supremacy (Diwani of Bengal, Bihar & Orissa).',
+        url: CHANNEL_URL
+      },
+      {
+        id: 'his-01',
+        title: 'Revolt of 1857: Centres, Leaders & Aftermath',
+        subject: 'History',
+        date: 'Core Concept',
+        exams: ['UPSC', 'SSC', 'State PSC'],
+        summary: 'Maps every major 1857 centre, leader, British suppressor, and the Government of India Act 1858 shift from Company to Crown.',
+        points: [
+          'Leaders: Delhi (Bahadur Shah II / Bakht Khan), Kanpur (Nana Saheb / Tantia Tope), Lucknow (Begum Hazrat Mahal), Jhansi (Rani Lakshmibai), Bihar (Kunwar Singh).',
+          'Immediate trigger: greased Enfield rifle cartridges (Mangal Pandey at Barrackpore, March 1857; Meerut outbreak, 10 May 1857).',
+          'Aftermath: GoI Act 1858 ended East India Company rule, created Secretary of State for India & Viceroy (Lord Canning).'
+        ],
+        trap: 'Lord Canning was both the LAST Governor-General under the Company and the FIRST Viceroy of India under the Crown.',
+        url: CHANNEL_URL
+      },
+
+      // === SCIENCE & TECH (9) ===
+      {
+        id: 'sci-09',
+        title: 'Nuclear Fission vs Fusion & Homi Bhabha 3-Stage Programme',
+        subject: 'Science & Tech',
+        date: 'Core Concept',
+        exams: ['UPSC', 'SSC', 'State PSC', 'CUET'],
+        summary: 'Contrasts U-235/Pu-239 fission reactors against Deuterium-Tritium fusion (Sun & ITER France), plus Moderator vs Control Rods.',
+        points: [
+          'Fission: splitting heavy U-235/Pu-239 nucleus (Nuclear Power Plants & Atom Bomb); Fusion: joining light Deuterium-Tritium at 100M+ °C (Sun, Hydrogen Bomb, ITER France — India member since 2005).',
+          'Moderator (Heavy Water D2O / Graphite) SLOWS DOWN fast neutrons; Control Rods (Cadmium / Boron) ABSORB excess neutrons.',
+          'Homi Bhabha\'s 1954 3-Stage Programme: PHWR (Natural U) -> FBR (Pu-239) -> Thorium-232 converted to fissile U-233.'
+        ],
+        trap: 'Thorium-232 is FERTILE (not directly fissile) — it must first be converted into fissile Uranium-233 inside Stage 2/3 reactors.',
+        url: CHANNEL_URL
+      },
+      {
+        id: 'sci-08',
+        title: 'Total Internal Reflection (TIR): Optical Fibre, Diamond & Mirage',
+        subject: 'Science & Tech',
+        date: 'Core Concept',
+        exams: ['SSC', 'UPSC', 'CUET'],
+        summary: 'Two strict conditions for TIR and how to separate TIR phenomena from Atmospheric Refraction.',
+        points: [
+          '2 Conditions: (1) Light must travel from DENSER to RARER medium; (2) Angle of incidence must exceed Critical Angle (C).',
+          'Applications: Optical Fibre internet, brilliance of Diamond (n=2.42, C=24.4°), Desert Mirage, Medical Endoscopy.'
+        ],
+        trap: 'Twinkling of stars and apparent early sunrise/delayed sunset are caused by ATMOSPHERIC REFRACTION — NOT Total Internal Reflection!',
+        url: CHANNEL_URL
+      },
+      {
+        id: 'sci-07',
+        title: 'Water-Soluble vs Fat-Soluble Vitamins (K-E-D-A & B12)',
+        subject: 'Science & Tech',
+        date: 'Core Concept',
+        exams: ['SSC', 'CUET', 'State PSC'],
+        summary: 'Memorize vitamin solubility, chemical names, deficiency diseases, and the cobalt-containing B12 exam staple.',
+        points: [
+          'Fat-Soluble (stored in liver/fat): K-E-D-A (Vit A Retinol -> Night Blindness; D Calciferol -> Rickets; E Tocopherol; K Phylloquinone -> Blood Clotting).',
+          'Water-Soluble (not stored, needed daily): Vitamin B-Complex & Vitamin C (Ascorbic Acid -> Scurvy).',
+          'Vitamin B12 (Cyanocobalamin) contains Cobalt metal.'
+        ],
+        trap: 'Vitamin C is destroyed by prolonged cooking/heat, and Vitamin K (not Calcium alone) is essential for synthesizing blood-clotting factors in the liver.',
+        url: CHANNEL_URL
+      },
+      {
+        id: 'sci-06',
+        title: 'Why ISRO Launches Rockets from Sriharikota (SHAR)',
+        subject: 'Science & Tech',
+        date: 'Core Concept',
+        exams: ['UPSC', 'SSC', 'CUET'],
+        summary: 'Four physics and safety reasons why Satish Dhawan Space Centre on India\'s East Coast is an ideal orbital spaceport.',
+        points: [
+          'Close to Equator (~13.7° N): Earth\'s eastward rotational velocity gives a free slingshot speed boost.',
+          'East Coast location: rockets launch eastward over the Bay of Bengal so spent booster stages fall safely into ocean water, not cities.',
+          'Solid island landmass with good road/rail access near Chennai.'
+        ],
+        trap: 'ISRO is also building a second launchpad at Kulasekarapattinam (Tamil Nadu) specifically for SSLV polar launches to avoid flying over Sri Lanka.',
+        url: CHANNEL_URL
+      },
+      {
+        id: 'sci-05',
+        title: 'Why Sky Is Blue & Sunsets Red (Rayleigh vs Raman Effect)',
+        subject: 'Science & Tech',
+        date: 'Core Concept',
+        exams: ['SSC', 'UPSC', 'CUET'],
+        summary: 'Explains wavelength-dependent Rayleigh scattering (1/λ^4) and Sir C.V. Raman\'s 1928 inelastic scattering discovery.',
+        points: [
+          'Rayleigh Scattering: shorter blue wavelengths scatter much more strongly than red in Earth\'s atmosphere.',
+          'At sunrise/sunset, sunlight travels a longer atmospheric path so blue scatters away and red reaches our eyes.',
+          'Raman Effect (28 Feb 1928 — National Science Day, Nobel Prize 1930): inelastic scattering where light changes wavelength/energy.'
+        ],
+        trap: 'Without an atmosphere (e.g., on the Moon or in space), the sky appears BLACK even during daytime because there are no particles to scatter sunlight.',
+        url: CHANNEL_URL
+      },
+      {
+        id: 'sci-04',
+        title: 'Endocrine Glands & Master Hormones',
+        subject: 'Science & Tech',
+        date: 'Core Concept',
+        exams: ['SSC', 'CUET', 'State PSC'],
+        summary: 'Maps Pituitary, Hypothalamus, Thyroid, Adrenal, and Pancreas hormones with their exam-favorite functions.',
+        points: [
+          'Pituitary = "Master Gland"; Hypothalamus = "Master of Master Gland".',
+          'Thyroid (Thyroxine, needs Iodine -> deficiency causes Goitre); Adrenal (Adrenaline -> Fight-or-Flight hormone).',
+          'Pancreas = Mixed (Heterocrine) gland: Islets of Langerhans beta cells secrete Insulin (lowers blood glucose).'
+        ],
+        trap: 'Endocrine glands are DUCTLESS (secrete hormones directly into blood), whereas Exocrine glands (sweat, salivary) use ducts.',
+        url: CHANNEL_URL
+      },
+      {
+        id: 'sci-03',
+        title: 'Concave vs Convex Mirrors & Eye Defects (Myopia / Hypermetropia)',
+        subject: 'Science & Tech',
+        date: 'Core Concept',
+        exams: ['SSC', 'CUET', 'State PSC'],
+        summary: 'Everyday applications of spherical mirrors and exact corrective lenses for vision defects.',
+        points: [
+          'Concave Mirror (converging): shaving mirrors, dentist mirrors, car headlights, solar concentrators.',
+          'Convex Mirror (diverging, wide virtual erect field): vehicle rear-view mirrors & street lights.',
+          'Myopia (nearsightedness) -> Concave lens; Hypermetropia (farsightedness) -> Convex lens; Presbyopia -> Bifocal lens.'
+        ],
+        trap: 'Don\'t confuse mirrors with lenses: vehicle rear-view uses a CONVEX MIRROR, whereas nearsightedness (Myopia) is corrected with a CONCAVE LENS.',
+        url: CHANNEL_URL
+      },
+      {
+        id: 'sci-02',
+        title: 'pH Scale & Everyday Chemical Formulas',
+        subject: 'Science & Tech',
+        date: 'Core Concept',
+        exams: ['SSC', 'CUET'],
+        summary: 'Acid-base pH benchmarks (blood 7.4, acid rain <5.6) and the top chemical formulas repeated in SSC/Railways exams.',
+        points: [
+          'pH < 7 Acidic, pH = 7 Neutral, pH > 7 Basic; Human blood is slightly alkaline (7.35–7.45).',
+          'Acid Rain occurs when rainwater pH drops below 5.6 (SO2 & NOx).',
+          'Baking Soda (NaHCO3), Washing Soda (Na2CO3·10H2O), Bleaching Powder (CaOCl2), Plaster of Paris (CaSO4·½H2O).'
+        ],
+        trap: 'Baking Soda is Sodium Bicarbonate (NaHCO3), while Washing Soda is Sodium Carbonate (Na2CO3·10H2O).',
+        url: CHANNEL_URL
+      },
+      {
+        id: 'sci-01',
+        title: 'Human Blood Groups, O-Negative & Bombay Blood Group',
+        subject: 'Science & Tech',
+        date: 'Core Concept',
+        exams: ['SSC', 'UPSC', 'CUET'],
+        summary: 'ABO antigens, Rh factor, universal donor vs recipient, and the ultra-rare Bombay Blood (hh) phenotype discovered in Mumbai (1952).',
+        points: [
+          'O-Negative = Universal RBC Donor (no A, B, or Rh antigens); AB-Positive = Universal Recipient.',
+          'Bombay Blood Group (hh phenotype, discovered by Dr. Y.M. Bhende in 1952) lacks the H antigen.',
+          'Bombay blood individuals can ONLY receive blood from another Bombay blood donor — not even O-Negative!'
+        ],
+        trap: 'O-Negative is universal donor for regular ABO groups, EXCEPT for Bombay Blood (hh) recipients who react against the H antigen present on O-Negative cells.',
+        url: CHANNEL_URL
+      },
+
+      // === LAW (6) ===
+      {
+        id: 'law-06',
+        title: 'Defamation Law in India: Civil vs Criminal (BNS Section 356)',
+        subject: 'Law',
+        date: 'Core Concept',
+        exams: ['UPSC', 'State PSC', 'CLAT', 'CUET'],
+        summary: 'Compares Civil Defamation (Law of Torts) against Criminal Defamation under BNS 2023 Section 356, Article 19(2), and Subramanian Swamy (2016).',
+        points: [
+          'BNS 2023 Section 356 (replaced IPC 499–502) covers both Libel (written/permanent) and Slander (spoken).',
+          'Punishment: up to 2 years simple imprisonment, fine, both, OR the NEW Community Service penalty under BNS Sec 4(f).',
+          'Criminal defamation is Non-Cognizable, Bailable & Compoundable (3-yr limitation under BNSS Sec 514 vs 1-yr for Civil Tort).',
+          'Subramanian Swamy v. Union of India (13 May 2016): upheld criminal defamation; held Right to Reputation is part of Article 21.'
+        ],
+        trap: '1st Exception Exam Trap: In Civil Defamation, Truth alone is a complete defence — in Criminal Defamation, you must prove BOTH Truth AND Public Good!',
+        url: CHANNEL_URL
+      },
+      {
+        id: 'law-05',
+        title: 'Cognizable vs Non-Cognizable & Bailable vs Non-Bailable (BNSS 2023)',
+        subject: 'Law',
+        date: 'Core Concept',
+        exams: ['UPSC', 'State PSC', 'SSC'],
+        summary: 'Demystifies BNSS 2023 First Schedule\'s two independent columns, FIR (Sec 173) vs NCR (Sec 174), and the Mixed Offence Rule.',
+        points: [
+          'Cognizable (Sec 2(g)): police can register FIR (Sec 173), investigate, and arrest without Magistrate warrant; Non-Cognizable (Sec 2(o)): NCR (Sec 174), needs Magistrate order (Sec 175).',
+          'Bailable (Sec 478): bail is a matter of RIGHT; Non-Bailable (Sec 480/483): bail is at COURT\'S DISCRETION (does NOT mean bail is impossible).',
+          'Mixed Offence Rule (Sec 174(4)): if a case has even ONE cognizable offence alongside non-cognizable ones, the entire case is treated as cognizable.'
+        ],
+        trap: '"Non-Bailable" does NOT mean the accused can never get bail — it simply means bail is decided by a Court\'s discretion rather than claimed as a right at the police station.',
+        url: CHANNEL_URL
+      },
+      {
+        id: 'law-04',
+        title: 'Regular vs Anticipatory vs Default Bail under BNSS 2023',
+        subject: 'Law',
+        date: 'Core Concept',
+        exams: ['UPSC', 'State PSC'],
+        summary: 'Explains all three bail pathways under BNSS 2023 (Sections 478, 479, 480, 482, 483, and 187(3)) plus the 60/90-day statutory clock.',
+        points: [
+          'Regular Bail (Sec 478/480/483): sought AFTER arrest and custody.',
+          'Anticipatory Bail (Sec 482, formerly Sec 438 CrPC): sought BEFORE arrest in apprehension of a non-bailable offence (Sessions Court or High Court only).',
+          'Default / Statutory Bail (Sec 187(3)): indefeasible right if police fail to file chargesheet within 60 days (or 90 days for offences punishable with death/life/10+ yrs).'
+        ],
+        trap: 'A Magistrate Court CANNOT grant Anticipatory Bail — only a Sessions Court or High Court has power under Section 482 BNSS.',
+        url: CHANNEL_URL
+      },
+      {
+        id: 'law-03',
+        title: 'Right to Information (RTI) Act, 2005',
+        subject: 'Law',
+        date: 'Core Concept',
+        exams: ['UPSC', 'SSC', 'State PSC', 'CUET'],
+        summary: 'How citizens file an RTI for Rs 10, exact response deadlines (30 days vs 48 hours), Section 8 exemptions, and CIC/SIC appeals.',
+        points: [
+          'Enforced on 12 October 2005; empowers Indian citizens to seek records from Public Authorities.',
+          'Standard reply deadline: 30 days (48 hours if the matter concerns Life or Liberty of a person).',
+          'Section 8 lists exemptions (national security, cabinet papers, personal privacy without public interest); PIO faces Rs 250/day penalty (up to Rs 25,000) for mala fide delay.'
+        ],
+        trap: 'RTI is available ONLY to Indian citizens (not foreigners), and BPL applicants are exempt from the Rs 10 application fee.',
+        url: CHANNEL_URL
+      },
+      {
+        id: 'law-02',
+        title: 'Arrest Rights in India (Article 22 & D.K. Basu Guidelines)',
+        subject: 'Law',
+        date: 'Core Concept',
+        exams: ['UPSC', 'SSC', 'State PSC'],
+        summary: 'Constitutional protections under Article 22(1)–(2) and mandatory Supreme Court D.K. Basu arrest safeguards.',
+        points: [
+          'Article 22(1): Right to be informed of grounds of arrest & right to consult a lawyer of choice.',
+          'Article 22(2): Must be produced before the nearest Magistrate within 24 hours (excluding journey time).',
+          'D.K. Basu (1997): arresting officer must wear clear name tag, prepare Arrest Memo attested by a witness/family member, and allow medical examination.'
+        ],
+        trap: 'The 24-hour Magistrate production rule under Article 22(2) does NOT apply to enemy aliens or people detained under Preventive Detention laws.',
+        url: CHANNEL_URL
+      },
+      {
+        id: 'law-01',
+        title: 'FIR vs Zero FIR vs Chargesheet (BNSS 2023)',
+        subject: 'Law',
+        date: 'Core Concept',
+        exams: ['UPSC', 'SSC', 'State PSC'],
+        summary: 'Clarifies how criminal law is set in motion, why any police station must register a Zero FIR, and how e-FIR works under BNSS 2023.',
+        points: [
+          'FIR (Section 173 BNSS): First Information Report for a cognizable offence; free copy is the informant\'s right.',
+          'Zero FIR (now statutory in BNSS Sec 173): can be filed at ANY police station regardless of jurisdiction and transferred to the relevant station.',
+          'Chargesheet (Police Report): final investigation report submitted to the Magistrate listing evidence and charges.'
+        ],
+        trap: 'An FIR is NOT substantive proof of guilt — it only initiates investigation, whereas a Chargesheet is filed AFTER investigation concludes.',
+        url: CHANNEL_URL
+      }
+    ];
+
+    // Safe localStorage helpers
+    function loadStored(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function saveStored(key, val) {
+      try {
+        localStorage.setItem(key, JSON.stringify(val));
+      } catch (e) {
+        // Ignore storage quota / sandbox restrictions
+      }
+    }
+
+    // Application State
+    const state = {
+      topics: loadStored('dyk_custom_topics_v1', INITIAL_TOPICS),
+      revisedIds: new Set(loadStored('dyk_revised_ids_v1', [])),
+      bookmarkedIds: new Set(loadStored('dyk_bookmarked_ids_v1', [])),
+      activeView: 'library',
+      activeSubject: 'All Subjects',
+      activeExam: 'All Exams',
+      searchQuery: '',
+      sortBy: 'featured',
+      openTopicId: null
+    };
+
+    // Ensure INITIAL_TOPICS are present if storage was empty/corrupt
+    if (!Array.isArray(state.topics) || state.topics.length === 0) {
+      state.topics = [...INITIAL_TOPICS];
+    }
+
+    // DOM Elements
+    const el = {
+      statTotalTopics: document.getElementById('statTotalTopics'),
+      statCurrentAffairs: document.getElementById('statCurrentAffairs'),
+      statRevisedCount: document.getElementById('statRevisedCount'),
+      searchInput: document.getElementById('searchInput'),
+      clearSearchBtn: document.getElementById('clearSearchBtn'),
+      examFilterGroup: document.getElementById('examFilterGroup'),
+      sortSelect: document.getElementById('sortSelect'),
+      subjectTabs: document.getElementById('subjectTabs'),
+      resultsSummary: document.getElementById('resultsSummary'),
+      resetFiltersBtn: document.getElementById('resetFiltersBtn'),
+      topicsGrid: document.getElementById('topicsGrid'),
+      emptyState: document.getElementById('emptyState'),
+      emptyResetBtn: document.getElementById('emptyResetBtn'),
+      viewLibrary: document.getElementById('viewLibrary'),
+      viewCurrentAffairs: document.getElementById('viewCurrentAffairs'),
+      viewRevision: document.getElementById('viewRevision'),
+      currentAffairsTimeline: document.getElementById('currentAffairsTimeline'),
+      masteryPct: document.getElementById('masteryPct'),
+      masteryBar: document.getElementById('masteryBar'),
+      masteryDetail: document.getElementById('masteryDetail'),
+      subjectProgressList: document.getElementById('subjectProgressList'),
+      bookmarkedCountLabel: document.getElementById('bookmarkedCountLabel'),
+      bookmarkedGrid: document.getElementById('bookmarkedGrid'),
+      studyModal: document.getElementById('studyModal'),
+      modalBadges: document.getElementById('modalBadges'),
+      modalTitle: document.getElementById('modalTitle'),
+      modalSummary: document.getElementById('modalSummary'),
+      modalPoints: document.getElementById('modalPoints'),
+      modalTrapBox: document.getElementById('modalTrapBox'),
+      modalTrapText: document.getElementById('modalTrapText'),
+      modalReviseBtn: document.getElementById('modalReviseBtn'),
+      modalBookmarkBtn: document.getElementById('modalBookmarkBtn'),
+      modalCopyBtn: document.getElementById('modalCopyBtn'),
+      modalVideoLink: document.getElementById('modalVideoLink'),
+      closeStudyModalBtn: document.getElementById('closeStudyModalBtn'),
+      addModal: document.getElementById('addModal'),
+      openAddModalBtn: document.getElementById('openAddModalBtn'),
+      caJumpAddBtn: document.getElementById('caJumpAddBtn'),
+      closeAddModalBtn: document.getElementById('closeAddModalBtn'),
+      cancelAddBtn: document.getElementById('cancelAddBtn'),
+      addContentForm: document.getElementById('addContentForm'),
+      mobileMenuBtn: document.getElementById('mobileMenuBtn'),
+      mobileNavDrawer: document.getElementById('mobileNavDrawer'),
+      brandHomeBtn: document.getElementById('brandHomeBtn'),
+      exportJsonBtn: document.getElementById('exportJsonBtn'),
+      importJsonInput: document.getElementById('importJsonInput'),
+      toast: document.getElementById('toast'),
+      toastText: document.getElementById('toastText')
+    };
+
+    let toastTimer = null;
+    function showToast(msg) {
+      el.toastText.textContent = msg;
+      el.toast.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.toast.classList.add('hidden');
+      }, 2400);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function persistProgress() {
+      saveStored('dyk_revised_ids_v1', Array.from(state.revisedIds));
+      saveStored('dyk_bookmarked_ids_v1', Array.from(state.bookmarkedIds));
+      saveStored('dyk_custom_topics_v1', state.topics);
+    }
+
+    function getFilteredTopics() {
+      const q = state.searchQuery.trim().toLowerCase();
+      let list = state.topics.filter(t => {
+        if (state.activeSubject !== 'All Subjects' && t.subject !== state.activeSubject) return false;
+        if (state.activeExam !== 'All Exams' && !(t.exams || []).includes(state.activeExam)) return false;
+        if (q) {
+          const hay = [
+            t.title,
+            t.subject,
+            t.date,
+            t.summary,
+            t.trap,
+            ...(t.points || []),
+            ...(t.exams || [])
+          ].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (state.sortBy === 'title') {
+        list = [...list].sort((a, b) => a.title.localeCompare(b.title));
+      } else if (state.sortBy === 'unrevised') {
+        list = [...list].sort((a, b) => {
+          const aRev = state.revisedIds.has(a.id) ? 1 : 0;
+          const bRev = state.revisedIds.has(b.id) ? 1 : 0;
+          return aRev - bRev;
+        });
+      }
+      return list;
+    }
+
+    function renderStats() {
+      const total = state.topics.length;
+      const caCount = state.topics.filter(t => t.subject === 'Current Affairs').length;
+      const revCount = state.topics.filter(t => state.revisedIds.has(t.id)).length;
+      el.statTotalTopics.textContent = total;
+      el.statCurrentAffairs.textContent = caCount;
+      el.statRevisedCount.textContent = revCount;
+    }
+
+    function renderExamFilters() {
+      el.examFilterGroup.innerHTML = EXAM_FILTERS.map(exam => {
+        const active = state.activeExam === exam;
+        const cls = active
+          ? 'bg-[#0F2537] text-white border-[#0F2537]'
+          : 'bg-white text-slate-600 border-slate-200 hover:border-slate-300 hover:text-[#0F2537]';
+        return `<button type="button" data-exam="${escapeHtml(exam)}" class="exam-pill px-3 py-2 rounded-xl border text-xs font-semibold transition-colors whitespace-nowrap ${cls}">${escapeHtml(exam)}</button>`;
+      }).join('');
+    }
+
+    function renderSubjectTabs() {
+      const counts = { 'All Subjects': state.topics.length };
+      state.topics.forEach(t => {
+        counts[t.subject] = (counts[t.subject] || 0) + 1;
+      });
+
+      el.subjectTabs.innerHTML = SUBJECT_ORDER.map(sub => {
+        const active = state.activeSubject === sub;
+        const cnt = counts[sub] || 0;
+        const cls = active
+          ? 'bg-[#0F2537] text-white border-[#0F2537] shadow-sm'
+          : 'bg-white text-slate-700 border-slate-200 hover:border-slate-300 hover:bg-slate-50';
+        const pillCls = active ? 'bg-amber-500 text-[#0F2537]' : 'bg-slate-100 text-slate-600';
+        return `
+          <button type="button" data-subject="${escapeHtml(sub)}" class="subject-tab inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border text-xs font-bold transition-all whitespace-nowrap shrink-0 ${cls}">
+            <span>${escapeHtml(sub)}</span>
+            <span class="px-1.5 py-0.5 rounded-md text-[10px] font-extrabold ${pillCls}">${cnt}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function buildTopicCardHtml(topic) {
+      const meta = SUBJECT_META[topic.subject] || SUBJECT_META['Polity'];
+      const isRevised = state.revisedIds.has(topic.id);
+      const isSaved = state.bookmarkedIds.has(topic.id);
+      const examChips = (topic.exams || []).slice(0, 3).map(e =>
+        `<span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-semibold">${escapeHtml(e)}</span>`
+      ).join('');
+
+      return `
+        <article data-topic-id="${escapeHtml(topic.id)}" class="topic-card card-lift bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 flex flex-col justify-between cursor-pointer">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full border text-[11px] font-bold ${meta.badgeBg}">
+                ${escapeHtml(topic.subject)}
+              </span>
+              <span class="text-[11px] font-semibold text-slate-400 shrink-0">${escapeHtml(topic.date || 'Core Concept')}</span>
+            </div>
+
+            <h3 class="editorial-serif text-base font-bold text-[#0F2537] leading-snug line-clamp-2">
+              ${escapeHtml(topic.title)}
+            </h3>
+            <p class="mt-2 text-xs text-slate-600 leading-relaxed line-clamp-3">
+              ${escapeHtml(topic.summary)}
+            </p>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1 flex-wrap">${examChips}</div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" data-action="bookmark" data-id="${escapeHtml(topic.id)}" class="p-1.5 rounded-lg transition-colors ${isSaved ? 'text-amber-600 bg-amber-50' : 'text-slate-400 hover:bg-slate-100 hover:text-slate-700'}" title="${isSaved ? 'Remove bookmark' : 'Bookmark for revision'}">
+                <i data-lucide="bookmark" class="w-4 h-4 ${isSaved ? 'fill-current' : ''}"></i>
+              </button>
+              <button type="button" data-action="revise" data-id="${escapeHtml(topic.id)}" class="p-1.5 rounded-lg transition-colors ${isRevised ? 'text-emerald-600 bg-emerald-50' : 'text-slate-400 hover:bg-slate-100 hover:text-slate-700'}" title="${isRevised ? 'Marked as revised' : 'Mark as revised'}">
+                <i data-lucide="check-circle-2" class="w-4 h-4 ${isRevised ? 'fill-emerald-100' : ''}"></i>
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderLibrary() {
+      const filtered = getFilteredTopics();
+      const hasActiveFilter = state.activeSubject !== 'All Subjects' || state.activeExam !== 'All Exams' || state.searchQuery.trim() !== '';
+
+      el.resultsSummary.textContent = `Showing ${filtered.length} of ${state.topics.length} verified study topics`;
+      el.resetFiltersBtn.classList.toggle('hidden', !hasActiveFilter);
+      el.clearSearchBtn.classList.toggle('hidden', state.searchQuery.trim() === '');
+
+      if (filtered.length === 0) {
+        el.topicsGrid.innerHTML = '';
+        el.emptyState.classList.remove('hidden');
+      } else {
+        el.emptyState.classList.add('hidden');
+        el.topicsGrid.innerHTML = filtered.map(buildTopicCardHtml).join('');
+      }
+    }
+
+    function renderCurrentAffairsDesk() {
+      const caTopics = state.topics.filter(t => t.subject === 'Current Affairs');
+      const groups = new Map();
+      caTopics.forEach(t => {
+        const key = t.date || 'Recent';
+        if (!groups.has(key)) groups.set(key, []);
+        groups.get(key).push(t);
+      });
+
+      if (caTopics.length === 0) {
+        el.currentAffairsTimeline.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">No Current Affairs items yet. Click "+ Add Today's News" to add one.</div>`;
+        return;
+      }
+
+      let html = '';
+      groups.forEach((items, dateLabel) => {
+        html += `
+          <div class="space-y-3">
+            <div class="flex items-center gap-3">
+              <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-200 text-xs font-extrabold">${escapeHtml(dateLabel)}</span>
+              <span class="text-xs font-semibold text-slate-500">${items.length} ${items.length === 1 ? 'explainer' : 'explainers'}</span>
+              <div class="h-px bg-slate-200 flex-1"></div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              ${items.map(buildTopicCardHtml).join('')}
+            </div>
+          </div>
+        `;
+      });
+      el.currentAffairsTimeline.innerHTML = html;
+    }
+
+    function renderRevisionView() {
+      const total = state.topics.length;
+      const revTotal = state.topics.filter(t => state.revisedIds.has(t.id)).length;
+      const pct = total > 0 ? Math.round((revTotal / total) * 100) : 0;
+
+      el.masteryPct.textContent = `${pct}%`;
+      el.masteryBar.style.width = `${pct}%`;
+      el.masteryDetail.textContent = `${revTotal} of ${total} topics marked as revised.`;
+
+      const subjects = SUBJECT_ORDER.slice(1);
+      el.subjectProgressList.innerHTML = subjects.map(sub => {
+        const subItems = state.topics.filter(t => t.subject === sub);
+        const subRev = subItems.filter(t => state.revisedIds.has(t.id)).length;
+        const subPct = subItems.length > 0 ? Math.round((subRev / subItems.length) * 100) : 0;
+        const meta = SUBJECT_META[sub] || SUBJECT_META['Polity'];
+        return `
+          <div class="p-3 rounded-xl bg-[#F7F6F2] border border-slate-200/80">
+            <div class="flex items-center justify-between text-xs font-bold text-[#0F2537]">
+              <span>${escapeHtml(sub)}</span>
+              <span class="text-slate-500">${subRev}/${subItems.length}</span>
+            </div>
+            <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden mt-2">
+              <div class="h-full ${meta.bar} rounded-full transition-all duration-300" style="width: ${subPct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const savedTopics = state.topics.filter(t => state.bookmarkedIds.has(t.id));
+      el.bookmarkedCountLabel.textContent = `${savedTopics.length} saved`;
+      if (savedTopics.length === 0) {
+        el.bookmarkedGrid.innerHTML = `
+          <div class="col-span-full bg-white rounded-2xl border border-dashed border-slate-300 p-8 text-center">
+            <p class="text-sm font-semibold text-[#0F2537]">No bookmarked topics yet</p>
+            <p class="text-xs text-slate-500 mt-1">Click the bookmark icon on any topic card to pin it here for quick pre-exam revision.</p>
+          </div>
+        `;
+      } else {
+        el.bookmarkedGrid.innerHTML = savedTopics.map(buildTopicCardHtml).join('');
+      }
+    }
+
+    function switchView(viewName) {
+      state.activeView = viewName;
+      el.viewLibrary.classList.toggle('hidden', viewName !== 'library');
+      el.viewCurrentAffairs.classList.toggle('hidden', viewName !== 'current-affairs');
+      el.viewRevision.classList.toggle('hidden', viewName !== 'revision');
+
+      document.querySelectorAll('.nav-view-btn').forEach(btn => {
+        const isCurrent = btn.dataset.view === viewName;
+        if (isCurrent) {
+          btn.classList.add('bg-white', 'text-[#0F2537]');
+          btn.classList.remove('text-slate-200', 'hover:text-white', 'bg-slate-800/70');
+        } else {
+          btn.classList.remove('bg-white', 'text-[#0F2537]');
+          btn.classList.add('text-slate-200');
+        }
+      });
+
+      el.mobileNavDrawer.classList.add('hidden');
+      renderAll();
+    }
+
+    function openStudyModal(topicId) {
+      const topic = state.topics.find(t => t.id === topicId);
+      if (!topic) return;
+      state.openTopicId = topicId;
+
+      const meta = SUBJECT_META[topic.subject] || SUBJECT_META['Polity'];
+      el.modalBadges.innerHTML = `
+        <span class="px-2.5 py-0.5 rounded-full border text-[11px] font-bold ${meta.badgeBg}">${escapeHtml(topic.subject)}</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[11px] font-semibold">${escapeHtml(topic.date || 'Core Concept')}</span>
+        ${(topic.exams || []).map(e => `<span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-semibold">${escapeHtml(e)}</span>`).join('')}
+      `;
+      el.modalTitle.textContent = topic.title;
+      el.modalSummary.textContent = topic.summary;
+
+      el.modalPoints.innerHTML = (topic.points || []).map(p => `
+        <li class="flex items-start gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#0F2537] mt-2 shrink-0"></span>
+          <span>${escapeHtml(p)}</span>
+        </li>
+      `).join('');
+
+      if (topic.trap) {
+        el.modalTrapBox.classList.remove('hidden');
+        el.modalTrapText.textContent = topic.trap;
+      } else {
+        el.modalTrapBox.classList.add('hidden');
+      }
+
+      el.modalVideoLink.href = topic.url || CHANNEL_URL;
+      updateModalActionButtons();
+      el.studyModal.classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function updateModalActionButtons() {
+      const id = state.openTopicId;
+      if (!id) return;
+      const isRev = state.revisedIds.has(id);
+      const isSaved = state.bookmarkedIds.has(id);
+
+      el.modalReviseBtn.className = `inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold transition-colors border ${
+        isRev
+          ? 'bg-emerald-600 text-white border-emerald-600'
+          : 'bg-white text-slate-700 border-slate-200 hover:bg-emerald-50 hover:text-emerald-800 hover:border-emerald-200'
+      }`;
+      el.modalReviseBtn.innerHTML = `<i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i><span>${isRev ? 'Revised' : 'Mark Revised'}</span>`;
+
+      el.modalBookmarkBtn.className = `inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold transition-colors border ${
+        isSaved
+          ? 'bg-amber-500 text-[#0F2537] border-amber-500'
+          : 'bg-white text-slate-700 border-slate-200 hover:bg-amber-50 hover:text-amber-800 hover:border-amber-200'
+      }`;
+      el.modalBookmarkBtn.innerHTML = `<i data-lucide="bookmark" class="w-3.5 h-3.5"></i><span>${isSaved ? 'Bookmarked' : 'Bookmark'}</span>`;
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function toggleRevised(id) {
+      if (state.revisedIds.has(id)) {
+        state.revisedIds.delete(id);
+        showToast('Removed from revised');
+      } else {
+        state.revisedIds.add(id);
+        showToast('Marked as revised!');
+      }
+      persistProgress();
+      renderAll();
+      if (state.openTopicId === id) updateModalActionButtons();
+    }
+
+    function toggleBookmarked(id) {
+      if (state.bookmarkedIds.has(id)) {
+        state.bookmarkedIds.delete(id);
+        showToast('Bookmark removed');
+      } else {
+        state.bookmarkedIds.add(id);
+        showToast('Saved for quick revision');
+      }
+      persistProgress();
+      renderAll();
+      if (state.openTopicId === id) updateModalActionButtons();
+    }
+
+    function copyTopicNote() {
+      const topic = state.topics.find(t => t.id === state.openTopicId);
+      if (!topic) return;
+      const text = [
+        `${topic.title} [${topic.subject} | ${topic.date || 'Core Concept'}]`,
+        '',
+        topic.summary,
+        '',
+        'Key Exam Points:',
+        ...(topic.points || []).map(p => `- ${p}`),
+        topic.trap ? `\nExam Trap: ${topic.trap}` : '',
+        `\nSource: @do_you_know_your_country`
+      ].join('\n');
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast('Revision note copied!'))
+          .catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Revision note copied!');
+      } catch (e) {
+        showToast('Could not copy automatically');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function renderAll() {
+      renderStats();
+      renderExamFilters();
+      renderSubjectTabs();
+      if (state.activeView === 'library') renderLibrary();
+      if (state.activeView === 'current-affairs') renderCurrentAffairsDesk();
+      if (state.activeView === 'revision') renderRevisionView();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // Event Delegation & Listeners
+    document.querySelectorAll('.nav-view-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchView(btn.dataset.view));
+    });
+
+    el.brandHomeBtn.addEventListener('click', () => {
+      state.activeSubject = 'All Subjects';
+      state.activeExam = 'All Exams';
+      state.searchQuery = '';
+      el.searchInput.value = '';
+      switchView('library');
+    });
+
+    el.mobileMenuBtn.addEventListener('click', () => {
+      el.mobileNavDrawer.classList.toggle('hidden');
+    });
+
+    el.searchInput.addEventListener('input', (e) => {
+      state.searchQuery = e.target.value;
+      if (state.activeView !== 'library') switchView('library');
+      else renderAll();
+    });
+
+    el.clearSearchBtn.addEventListener('click', () => {
+      state.searchQuery = '';
+      el.searchInput.value = '';
+      renderAll();
+    });
+
+    el.sortSelect.addEventListener('change', (e) => {
+      state.sortBy = e.target.value;
+      renderAll();
+    });
+
+    el.examFilterGroup.addEventListener('click', (e) => {
+      const btn = e.target.closest('.exam-pill');
+      if (!btn) return;
+      state.activeExam = btn.dataset.exam;
+      if (state.activeView !== 'library') switchView('library');
+      else renderAll();
+    });
+
+    el.subjectTabs.addEventListener('click', (e) => {
+      const btn = e.target.closest('.subject-tab');
+      if (!btn) return;
+      state.activeSubject = btn.dataset.subject;
+      renderAll();
+    });
+
+    function resetAllFilters() {
+      state.activeSubject = 'All Subjects';
+      state.activeExam = 'All Exams';
+      state.searchQuery = '';
+      state.sortBy = 'featured';
+      el.searchInput.value = '';
+      el.sortSelect.value = 'featured';
+      renderAll();
+    }
+
+    el.resetFiltersBtn.addEventListener('click', resetAllFilters);
+    el.emptyResetBtn.addEventListener('click', resetAllFilters);
+
+    // Card click & quick actions delegation across all three views
+    function handleCardContainerClick(e) {
+      const actionBtn = e.target.closest('[data-action]');
+      if (actionBtn) {
+        e.stopPropagation();
+        const id = actionBtn.dataset.id;
+        if (actionBtn.dataset.action === 'revise') toggleRevised(id);
+        if (actionBtn.dataset.action === 'bookmark') toggleBookmarked(id);
+        return;
+      }
+      const card = e.target.closest('.topic-card');
+      if (card) {
+        openStudyModal(card.dataset.topicId);
+      }
+    }
+
+    el.topicsGrid.addEventListener('click', handleCardContainerClick);
+    el.currentAffairsTimeline.addEventListener('click', handleCardContainerClick);
+    el.bookmarkedGrid.addEventListener('click', handleCardContainerClick);
+
+    // Study Modal Controls
+    el.closeStudyModalBtn.addEventListener('click', () => {
+      el.studyModal.classList.add('hidden');
+      state.openTopicId = null;
+    });
+    el.studyModal.addEventListener('click', (e) => {
+      if (e.target === el.studyModal) {
+        el.studyModal.classList.add('hidden');
+        state.openTopicId = null;
+      }
+    });
+    el.modalReviseBtn.addEventListener('click', () => {
+      if (state.openTopicId) toggleRevised(state.openTopicId);
+    });
+    el.modalBookmarkBtn.addEventListener('click', () => {
+      if (state.openTopicId) toggleBookmarked(state.openTopicId);
+    });
+    el.modalCopyBtn.addEventListener('click', copyTopicNote);
+
+    // Add Content Modal Controls
+    function openAddModal(defaultSubject) {
+      if (defaultSubject) {
+        document.getElementById('inputSubject').value = defaultSubject;
+      }
+      el.addModal.classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+    function closeAddModal() {
+      el.addModal.classList.add('hidden');
+    }
+
+    el.openAddModalBtn.addEventListener('click', () => openAddModal());
+    el.caJumpAddBtn.addEventListener('click', () => openAddModal('Current Affairs'));
+    el.closeAddModalBtn.addEventListener('click', closeAddModal);
+    el.cancelAddBtn.addEventListener('click', closeAddModal);
+    el.addModal.addEventListener('click', (e) => {
+      if (e.target === el.addModal) closeAddModal();
+    });
+
+    el.addContentForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const title = document.getElementById('inputTitle').value.trim();
+      const subject = document.getElementById('inputSubject').value;
+      const date = document.getElementById('inputDate').value.trim() || (subject === 'Current Affairs' ? '30 Dec 2026' : 'Core Concept');
+      const examsRaw = document.getElementById('inputExams').value;
+      const exams = examsRaw.split(',').map(s => s.trim()).filter(Boolean);
+      const summary = document.getElementById('inputSummary').value.trim();
+      const points = document.getElementById('inputPoints').value
+        .split('\n')
+        .map(s => s.trim())
+        .filter(Boolean);
+      const trap = document.getElementById('inputTrap').value.trim();
+      const url = document.getElementById('inputUrl').value.trim() || CHANNEL_URL;
+
+      if (!title || !summary) return;
+
+      const newTopic = {
+        id: 'custom-' + Date.now(),
+        title,
+        subject,
+        date,
+        exams: exams.length ? exams : ['UPSC', 'SSC'],
+        summary,
+        points: points.length ? points : [summary],
+        trap,
+        url
+      };
+
+      state.topics.unshift(newTopic);
+      persistProgress();
+      el.addContentForm.reset();
+      closeAddModal();
+      state.activeSubject = subject;
+      switchView(subject === 'Current Affairs' ? 'current-affairs' : 'library');
+      showToast(`Added "${title}" to ${subject}!`);
+    });
+
+    // Export / Import JSON
+    el.exportJsonBtn.addEventListener('click', () => {
+      const payload = {
+        site: 'do_you_know_your_country',
+        exportedAt: new Date().toISOString(),
+        topics: state.topics
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'do_you_know_your_country_catalog.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Exported catalog JSON!');
+    });
+
+    el.importJsonInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          const imported = Array.isArray(parsed) ? parsed : parsed.topics;
+          if (!Array.isArray(imported) || imported.length === 0) {
+            showToast('Invalid JSON format');
+            return;
+          }
+          state.topics = imported;
+          persistProgress();
+          renderAll();
+          showToast(`Imported ${imported.length} topics!`);
+        } catch (err) {
+          showToast('Could not read JSON file');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    });
+
+    // Keyboard Escape closes open modals
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        el.studyModal.classList.add('hidden');
+        el.addModal.classList.add('hidden');
+        state.openTopicId = null;
+      }
+    });
+
+    // Initial render
+    renderAll();
+  </script>
+</body>
+</html>
